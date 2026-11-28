@@ -89,7 +89,7 @@
     {
      "q": {
       "en": "What does this return?",
-      "ms": "What does this return?"
+      "ms": "Apa yang ini pulangkan?"
      },
      "code": "two_sum([3, 2, 4], 6)",
      "lang": "python",
@@ -114,30 +114,30 @@
      "answer": 1,
      "why": {
       "en": "3 can't pair with itself (check before store). 4 finds 2 at index 1.",
-      "ms": "3 can't pair with itself (check before store). 4 finds 2 at index 1."
+      "ms": "3 tidak boleh berpasangan dengan dirinya sendiri (semak sebelum simpan). 4 menjumpai 2 pada index 1."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Brute force checks every pair: O(n²)",
-     "ms": "Brute force checks every pair: O(n²)"
+     "ms": "Brute force menyemak setiap pasangan: O(n²)"
     },
     {
      "en": "Complement: partner = target − num",
-     "ms": "Complement: partner = target − num"
+     "ms": "Complement: pasangan = target − num"
     },
     {
      "en": "Hash map remembers what you've seen",
-     "ms": "Hash map remembers what you've seen"
+     "ms": "Hash map mengingati apa yang anda sudah lihat"
     },
     {
      "en": "One pass: O(n) time, O(n) space",
-     "ms": "One pass: O(n) time, O(n) space"
+     "ms": "Satu laluan: masa O(n), ruang O(n)"
     },
     {
      "en": "Check first, then store",
-     "ms": "Check first, then store"
+     "ms": "Semak dahulu, kemudian simpan"
     }
    ],
    "tips": [
@@ -145,7 +145,7 @@
      "kind": "info",
      "title": {
       "en": "Our example",
-      "ms": "Our example"
+      "ms": "Contoh kita"
      },
      "text": {
       "en": "nums = [4, 9, 2, 15, 7, 11]\ntarget = 9",
@@ -156,22 +156,22 @@
      "kind": "tip",
      "title": {
       "en": "Why a hash map?",
-      "ms": "Why a hash map?"
+      "ms": "Kenapa hash map?"
      },
      "text": {
       "en": "Lookup and insert are O(1) on average.\nScanning a list is O(n).",
-      "ms": "Lookup and insert are O(1) on average.\nScanning a list is O(n)."
+      "ms": "Lookup dan insert ialah O(1) secara purata.\nMengimbas list ialah O(n)."
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Check before you store",
-      "ms": "Check before you store"
+      "ms": "Semak sebelum menyimpan"
      },
      "text": {
       "en": "Look up the complement first, then insert.\nOtherwise a number can pair with itself.",
-      "ms": "Look up the complement first, then insert.\nOtherwise a number can pair with itself."
+      "ms": "Cari complement dahulu, kemudian insert.\nJika tidak, sesuatu nombor boleh berpasangan dengan dirinya sendiri."
      }
     }
    ],
@@ -241,7 +241,7 @@
     {
      "q": {
       "en": "What does it return for \"dvdf\"?",
-      "ms": "What does it return for \"dvdf\"?"
+      "ms": "Apa yang ia pulangkan untuk \"dvdf\"?"
      },
      "code": "longest_substring_window(\"dvdf\")",
      "lang": "python",
@@ -262,30 +262,30 @@
      "answer": 1,
      "why": {
       "en": "\"vdf\": the second d moves L to index 1, then f grows the window to 3.",
-      "ms": "\"vdf\": the second d moves L to index 1, then f grows the window to 3."
+      "ms": "\"vdf\": d kedua memindahkan L ke index 1, kemudian f membesarkan window kepada 3."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Brute force restarts at every index: O(n²)",
-     "ms": "Brute force restarts at every index: O(n²)"
+     "ms": "Brute force bermula semula pada setiap index: O(n²)"
     },
     {
      "en": "Keep one window from L to R with no repeats",
-     "ms": "Keep one window from L to R with no repeats"
+     "ms": "Kekalkan satu window dari L ke R tanpa ulangan"
     },
     {
      "en": "Store each character's last index",
-     "ms": "Store each character's last index"
+     "ms": "Simpan index terakhir setiap aksara"
     },
     {
      "en": "On a repeat inside the window, jump L past it",
-     "ms": "On a repeat inside the window, jump L past it"
+     "ms": "Apabila ada ulangan dalam window, lompatkan L melepasinya"
     },
     {
      "en": "Ignore stale indexes left of L",
-     "ms": "Ignore stale indexes left of L"
+     "ms": "Abaikan index lapuk di sebelah kiri L"
     }
    ],
    "tips": [
@@ -293,7 +293,7 @@
      "kind": "info",
      "title": {
       "en": "Three examples",
-      "ms": "Three examples"
+      "ms": "3 contoh"
      },
      "text": {
       "en": "\"abcabcbb\" → 3   (\"abc\")\n\"bbbbb\"    → 1   (\"b\")\n\"pwwkew\"   → 3   (\"wke\")",
@@ -304,22 +304,22 @@
      "kind": "tip",
      "title": {
       "en": "Remember where, not just what",
-      "ms": "Remember where, not just what"
+      "ms": "Ingat di mana, bukan sekadar apa"
      },
      "text": {
       "en": "last = {char: index of its most recent position}\nOn a repeat: L = last[ch] + 1, in one jump.",
-      "ms": "last = {char: index of its most recent position}\nOn a repeat: L = last[ch] + 1, in one jump."
+      "ms": "last = {char: index kedudukan terakhirnya}\nApabila berulang: L = last[ch] + 1, dalam satu lompatan."
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Two bugs to watch for",
-      "ms": "Two bugs to watch for"
+      "ms": "2 bug yang perlu diawasi"
      },
      "text": {
       "en": "left = last[ch]          → \"pwwkew\" returns 4\nno check last[ch] >= left → \"abba\" returns 3",
-      "ms": "left = last[ch]          → \"pwwkew\" returns 4\nno check last[ch] >= left → \"abba\" returns 3"
+      "ms": "left = last[ch]          → \"pwwkew\" memulangkan 4\ntiada semakan last[ch] >= left → \"abba\" memulangkan 3"
      }
     }
    ],
@@ -410,30 +410,30 @@
      "answer": 0,
      "why": {
       "en": "Index 1: hi keeps moving left onto earlier 2s, and lo reaches it at index 1.",
-      "ms": "Index 1: hi keeps moving left onto earlier 2s, and lo reaches it at index 1."
+      "ms": "Index 1: hi terus bergerak ke kiri ke atas angka 2 yang lebih awal, dan lo sampai kepadanya pada index 1."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Halve a sorted range each step: O(log n)",
-     "ms": "Halve a sorted range each step: O(log n)"
+     "ms": "Bahagi dua julat tersusun setiap langkah: O(log n)"
     },
     {
      "en": "Closed [lo, hi]: while lo <= hi, mid ± 1",
-     "ms": "Closed [lo, hi]: while lo <= hi, mid ± 1"
+     "ms": "Tertutup [lo, hi]: while lo <= hi, mid ± 1"
     },
     {
      "en": "lo < hi with a closed range skips the last check",
-     "ms": "lo < hi with a closed range skips the last check"
+     "ms": "lo < hi dengan julat tertutup melangkau semakan terakhir"
     },
     {
      "en": "hi = mid with lo <= hi can loop forever",
-     "ms": "hi = mid with lo <= hi can loop forever"
+     "ms": "hi = mid dengan lo <= hi boleh berulang tanpa henti"
     },
     {
      "en": "Use lo + (hi - lo) // 2 for the midpoint",
-     "ms": "Use lo + (hi - lo) // 2 for the midpoint"
+     "ms": "Gunakan lo + (hi - lo) // 2 untuk titik tengah"
     }
    ],
    "tips": [
@@ -441,29 +441,29 @@
      "kind": "tip",
      "title": {
       "en": "The overflow-safe midpoint",
-      "ms": "The overflow-safe midpoint"
+      "ms": "Titik tengah yang selamat daripada overflow"
      },
      "text": {
       "en": "mid = lo + (hi - lo) // 2\nIn Java, C and C++, lo + hi can overflow a 32-bit int.",
-      "ms": "mid = lo + (hi - lo) // 2\nIn Java, C and C++, lo + hi can overflow a 32-bit int."
+      "ms": "mid = lo + (hi - lo) // 2\nDalam Java, C dan C++, lo + hi boleh overflow pada int 32-bit."
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "Five tests that catch these bugs",
-      "ms": "Five tests that catch these bugs"
+      "ms": "5 ujian yang menangkap bug ini"
      },
      "text": {
       "en": "empty list · one element\ntarget first · target last · target missing (too small)",
-      "ms": "empty list · one element\ntarget first · target last · target missing (too small)"
+      "ms": "list kosong · satu elemen\ntarget pertama · target terakhir · target tiada (terlalu kecil)"
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Match the loop to the interval",
-      "ms": "Match the loop to the interval"
+      "ms": "Padankan loop dengan selang"
      },
      "text": {
       "en": "Closed [lo, hi]\n   while lo <= hi  ·  hi = mid - 1\nHalf-open [lo, hi)\n   while lo < hi   ·  hi = mid",
@@ -474,7 +474,7 @@
      "kind": "info",
      "title": {
       "en": "In real Python code",
-      "ms": "In real Python code"
+      "ms": "Dalam kod Python sebenar"
      },
      "text": {
       "en": "from bisect import bisect_left\ni = bisect_left(a, target)\nfound = i < len(a) and a[i] == target",
@@ -486,5 +486,5 @@
    "position": 3
   }
  ],
- "checked": "2026-11-28T17:43:32Z"
+ "checked": "2026-11-28T17:55:26Z"
 }
