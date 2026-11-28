@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-28T17:00:32Z",
+ "generated": "2026-11-28T17:43:12Z",
  "channel": {
   "handle": "@callstackclub",
   "url": "https://www.youtube.com/@callstackclub",
@@ -95,6 +95,13 @@
     }
    ],
    "code": [
+    {
+     "title": "run_tests.sh",
+     "lang": "bash",
+     "code": "#!/bin/sh\n# Run the tests in this folder: ./run_tests.sh (works from any directory). Nothing to install.\ncd \"$(dirname \"$0\")\" || exit 1\nfor py in python3 python py; do\n  if \"$py\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then\n    exec \"$py\" ../run_tests.py .\n  fi\ndone\necho \"Python 3.8+ was not found. Get it from https://www.python.org/downloads/\" >&2\nexit 1",
+     "output": "",
+     "exit": 0
+    },
     {
      "title": "solution.py",
      "lang": "python",
@@ -241,6 +248,13 @@
    ],
    "code": [
     {
+     "title": "run_tests.sh",
+     "lang": "bash",
+     "code": "#!/bin/sh\n# Run the tests in this folder: ./run_tests.sh (works from any directory). Nothing to install.\ncd \"$(dirname \"$0\")\" || exit 1\nfor py in python3 python py; do\n  if \"$py\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then\n    exec \"$py\" ../run_tests.py .\n  fi\ndone\necho \"Python 3.8+ was not found. Get it from https://www.python.org/downloads/\" >&2\nexit 1",
+     "output": "",
+     "exit": 0
+    },
+    {
      "title": "solution.py",
      "lang": "python",
      "code": "def longest_substring_bruteforce(s: str) -> int:\n    \"\"\"Return length of longest substring without repeating characters using O(n^2) check.\"\"\"\n    n = len(s)\n    best = 0\n    for i in range(n):\n        seen = set()\n        for j in range(i, n):\n            if s[j] in seen:\n                break\n            seen.add(s[j])\n            best = max(best, j - i + 1)\n    return best\n\ndef longest_substring_window(s: str) -> int:\n    \"\"\"Return length of longest substring without repeating characters using sliding window.\"\"\"\n    last = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best",
@@ -381,6 +395,13 @@
     }
    ],
    "code": [
+    {
+     "title": "run_tests.sh",
+     "lang": "bash",
+     "code": "#!/bin/sh\n# Run the tests in this folder: ./run_tests.sh (works from any directory). Nothing to install.\ncd \"$(dirname \"$0\")\" || exit 1\nfor py in python3 python py; do\n  if \"$py\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then\n    exec \"$py\" ../run_tests.py .\n  fi\ndone\necho \"Python 3.8+ was not found. Get it from https://www.python.org/downloads/\" >&2\nexit 1",
+     "output": "",
+     "exit": 0
+    },
     {
      "title": "solution.py",
      "lang": "python",
@@ -533,6 +554,13 @@
     }
    ],
    "code": [
+    {
+     "title": "run_tests.sh",
+     "lang": "bash",
+     "code": "#!/bin/sh\n# Run the tests in this folder: ./run_tests.sh (works from any directory). Nothing to install.\ncd \"$(dirname \"$0\")\" || exit 1\nfor py in python3 python py; do\n  if \"$py\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then\n    exec \"$py\" ../run_tests.py .\n  fi\ndone\necho \"Python 3.8+ was not found. Get it from https://www.python.org/downloads/\" >&2\nexit 1",
+     "output": "",
+     "exit": 0
+    },
     {
      "title": "solution.py",
      "lang": "python",
