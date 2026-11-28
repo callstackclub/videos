@@ -1,6 +1,6 @@
 # Call Stack Club app: privacy policy
 
-_Last updated: 28 November 2026 (embedded player data described)_
+_Last updated: 29 November 2026 (viewing progress kept on the device)_
 
 The Call Stack Club app (Android, package `com.callstackclub.app`) shows the lessons from the
 [Call Stack Club YouTube channel](https://www.youtube.com/@callstackclub) together with their chapters and example code.
@@ -29,8 +29,9 @@ This app uses YouTube API Services (the YouTube embedded player). By watching vi
 
 ## Data on your device
 
-The app stores only the downloaded lesson list and your language choice (English or Bahasa Malaysia).
-Uninstalling the app removes them.
+The app stores only the downloaded lesson list, your language choice (English or Bahasa Malaysia), and your
+viewing progress (where you stopped in each lesson and which lessons you've finished). All of this stays on your
+device and is never sent to us. Android's own device backup may include it. Uninstalling the app removes it.
 
 ## Children
 
