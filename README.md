@@ -7,10 +7,14 @@ Every algorithm folder has the solution from the video, plus the tests that run 
 ## How to use
 ```bash
 git clone https://github.com/callstackclub/videos
-cd videos/two-sum
-pip install pytest
-pytest -q
+cd videos
+python run_tests.py two-sum   # one video (python3 on macOS/Linux)
+python run_tests.py           # every video with tests
 ```
+Nothing to install. Or open a video folder and double-click `run_tests.bat` (Windows) or run `./run_tests.sh` (macOS/Linux).
+
+`run_tests.py` uses pytest if you have it and a small built-in runner if you don't. If you run pytest yourself, use `python -m pytest`, not bare `pytest`: on Windows, `pip install pytest` often puts the `pytest` command in a folder that isn't on PATH, so `pytest` is "not recognized".
+
 Python 3.10+ for the solutions, 3.13+ for the HTTPS companion script. No other dependencies.
 
 Spot a bug or have a better solution? Open an issue or a pull request. If it's good, it might end up in a video.

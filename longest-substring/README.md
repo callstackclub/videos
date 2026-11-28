@@ -19,9 +19,15 @@ Given a string, find the length of the longest contiguous substring that has no 
 - [`solution.py`](solution.py)
 - [`test_solution.py`](test_solution.py)
 
-## Run it
+## Run the tests
 
-```bash
-pip install pytest
-pytest -q
-```
+Nothing to install. Pick one:
+
+- **Windows:** double-click `run_tests.bat` in this folder.
+- **macOS / Linux:** `./run_tests.sh` (or `sh run_tests.sh`).
+- **Any system**, from the repo root: `python run_tests.py longest-substring` (`python3` on macOS/Linux).
+
+It uses pytest if you have it and a small built-in runner if you don't.
+Already have pytest? `python -m pytest -q` in this folder works too. Use `python -m pytest`,
+not bare `pytest`: on Windows, `pip install pytest` often puts the `pytest` command in a
+folder that isn't on PATH, so `pytest` is "not recognized".
