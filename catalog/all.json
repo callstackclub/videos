@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-28T16:50:55Z",
+ "generated": "2026-11-28T17:00:32Z",
  "channel": {
   "handle": "@callstackclub",
   "url": "https://www.youtube.com/@callstackclub",
@@ -103,6 +103,96 @@
      "exit": 0
     }
    ],
+   "quiz": [
+    {
+     "q": {
+      "en": "What does this return?",
+      "ms": "What does this return?"
+     },
+     "code": "two_sum([3, 2, 4], 6)",
+     "lang": "python",
+     "options": [
+      {
+       "en": "[0, 0]",
+       "ms": "[0, 0]"
+      },
+      {
+       "en": "[1, 2]",
+       "ms": "[1, 2]"
+      },
+      {
+       "en": "[0, 2]",
+       "ms": "[0, 2]"
+      },
+      {
+       "en": "[]",
+       "ms": "[]"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "3 can't pair with itself (check before store). 4 finds 2 at index 1.",
+      "ms": "3 can't pair with itself (check before store). 4 finds 2 at index 1."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Brute force checks every pair: O(n²)",
+     "ms": "Brute force checks every pair: O(n²)"
+    },
+    {
+     "en": "Complement: partner = target − num",
+     "ms": "Complement: partner = target − num"
+    },
+    {
+     "en": "Hash map remembers what you've seen",
+     "ms": "Hash map remembers what you've seen"
+    },
+    {
+     "en": "One pass: O(n) time, O(n) space",
+     "ms": "One pass: O(n) time, O(n) space"
+    },
+    {
+     "en": "Check first, then store",
+     "ms": "Check first, then store"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "info",
+     "title": {
+      "en": "Our example",
+      "ms": "Our example"
+     },
+     "text": {
+      "en": "nums = [4, 9, 2, 15, 7, 11]\ntarget = 9",
+      "ms": "nums = [4, 9, 2, 15, 7, 11]\ntarget = 9"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Why a hash map?",
+      "ms": "Why a hash map?"
+     },
+     "text": {
+      "en": "Lookup and insert are O(1) on average.\nScanning a list is O(n).",
+      "ms": "Lookup and insert are O(1) on average.\nScanning a list is O(n)."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Check before you store",
+      "ms": "Check before you store"
+     },
+     "text": {
+      "en": "Look up the complement first, then insert.\nOtherwise a number can pair with itself.",
+      "ms": "Look up the complement first, then insert.\nOtherwise a number can pair with itself."
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/two-sum",
    "position": 1
   },
@@ -156,6 +246,92 @@
      "code": "def longest_substring_bruteforce(s: str) -> int:\n    \"\"\"Return length of longest substring without repeating characters using O(n^2) check.\"\"\"\n    n = len(s)\n    best = 0\n    for i in range(n):\n        seen = set()\n        for j in range(i, n):\n            if s[j] in seen:\n                break\n            seen.add(s[j])\n            best = max(best, j - i + 1)\n    return best\n\ndef longest_substring_window(s: str) -> int:\n    \"\"\"Return length of longest substring without repeating characters using sliding window.\"\"\"\n    last = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best",
      "output": "",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "What does it return for \"dvdf\"?",
+      "ms": "What does it return for \"dvdf\"?"
+     },
+     "code": "longest_substring_window(\"dvdf\")",
+     "lang": "python",
+     "options": [
+      {
+       "en": "2",
+       "ms": "2"
+      },
+      {
+       "en": "3",
+       "ms": "3"
+      },
+      {
+       "en": "4",
+       "ms": "4"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "\"vdf\": the second d moves L to index 1, then f grows the window to 3.",
+      "ms": "\"vdf\": the second d moves L to index 1, then f grows the window to 3."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Brute force restarts at every index: O(n²)",
+     "ms": "Brute force restarts at every index: O(n²)"
+    },
+    {
+     "en": "Keep one window from L to R with no repeats",
+     "ms": "Keep one window from L to R with no repeats"
+    },
+    {
+     "en": "Store each character's last index",
+     "ms": "Store each character's last index"
+    },
+    {
+     "en": "On a repeat inside the window, jump L past it",
+     "ms": "On a repeat inside the window, jump L past it"
+    },
+    {
+     "en": "Ignore stale indexes left of L",
+     "ms": "Ignore stale indexes left of L"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "info",
+     "title": {
+      "en": "Three examples",
+      "ms": "Three examples"
+     },
+     "text": {
+      "en": "\"abcabcbb\" → 3   (\"abc\")\n\"bbbbb\"    → 1   (\"b\")\n\"pwwkew\"   → 3   (\"wke\")",
+      "ms": "\"abcabcbb\" → 3   (\"abc\")\n\"bbbbb\"    → 1   (\"b\")\n\"pwwkew\"   → 3   (\"wke\")"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Remember where, not just what",
+      "ms": "Remember where, not just what"
+     },
+     "text": {
+      "en": "last = {char: index of its most recent position}\nOn a repeat: L = last[ch] + 1, in one jump.",
+      "ms": "last = {char: index of its most recent position}\nOn a repeat: L = last[ch] + 1, in one jump."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Two bugs to watch for",
+      "ms": "Two bugs to watch for"
+     },
+     "text": {
+      "en": "left = last[ch]          → \"pwwkew\" returns 4\nno check last[ch] >= left → \"abba\" returns 3",
+      "ms": "left = last[ch]          → \"pwwkew\" returns 4\nno check last[ch] >= left → \"abba\" returns 3"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/longest-substring",
@@ -213,6 +389,103 @@
      "exit": 0
     }
    ],
+   "quiz": [
+    {
+     "q": {
+      "en": "search_first([1, 2, 2, 2, 3], 2)?",
+      "ms": "search_first([1, 2, 2, 2, 3], 2)?"
+     },
+     "code": "search_first([1, 2, 2, 2, 3], 2)",
+     "lang": "python",
+     "options": [
+      {
+       "en": "1",
+       "ms": "1"
+      },
+      {
+       "en": "2",
+       "ms": "2"
+      },
+      {
+       "en": "3",
+       "ms": "3"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Index 1: hi keeps moving left onto earlier 2s, and lo reaches it at index 1.",
+      "ms": "Index 1: hi keeps moving left onto earlier 2s, and lo reaches it at index 1."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Halve a sorted range each step: O(log n)",
+     "ms": "Halve a sorted range each step: O(log n)"
+    },
+    {
+     "en": "Closed [lo, hi]: while lo <= hi, mid ± 1",
+     "ms": "Closed [lo, hi]: while lo <= hi, mid ± 1"
+    },
+    {
+     "en": "lo < hi with a closed range skips the last check",
+     "ms": "lo < hi with a closed range skips the last check"
+    },
+    {
+     "en": "hi = mid with lo <= hi can loop forever",
+     "ms": "hi = mid with lo <= hi can loop forever"
+    },
+    {
+     "en": "Use lo + (hi - lo) // 2 for the midpoint",
+     "ms": "Use lo + (hi - lo) // 2 for the midpoint"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "The overflow-safe midpoint",
+      "ms": "The overflow-safe midpoint"
+     },
+     "text": {
+      "en": "mid = lo + (hi - lo) // 2\nIn Java, C and C++, lo + hi can overflow a 32-bit int.",
+      "ms": "mid = lo + (hi - lo) // 2\nIn Java, C and C++, lo + hi can overflow a 32-bit int."
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Five tests that catch these bugs",
+      "ms": "Five tests that catch these bugs"
+     },
+     "text": {
+      "en": "empty list · one element\ntarget first · target last · target missing (too small)",
+      "ms": "empty list · one element\ntarget first · target last · target missing (too small)"
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Match the loop to the interval",
+      "ms": "Match the loop to the interval"
+     },
+     "text": {
+      "en": "Closed [lo, hi]\n   while lo <= hi  ·  hi = mid - 1\nHalf-open [lo, hi)\n   while lo < hi   ·  hi = mid",
+      "ms": "Closed [lo, hi]\n   while lo <= hi  ·  hi = mid - 1\nHalf-open [lo, hi)\n   while lo < hi   ·  hi = mid"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "In real Python code",
+      "ms": "In real Python code"
+     },
+     "text": {
+      "en": "from bisect import bisect_left\ni = bisect_left(a, target)\nfound = i < len(a) and a[i] == target",
+      "ms": "from bisect import bisect_left\ni = bisect_left(a, target)\nfound = i < len(a) and a[i] == target"
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/binary-search",
    "position": 3
   },
@@ -266,6 +539,108 @@
      "code": "\"\"\"Number of Islands: count groups of \"1\" cells joined up, down, left or right.\n\nOne outer scan finds each new island; a flood fill (BFS, stack DFS or recursive DFS)\nmarks the whole island as seen so it is never counted twice.\n\"\"\"\nfrom collections import deque\n\n\ndef neighbors(grid, r, c):\n    for nr, nc in (r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1):\n        if 0 <= nr < len(grid) and 0 <= nc < len(grid[0]):\n            if grid[nr][nc] == \"1\":\n                yield nr, nc\n\n\ndef bfs(grid, r, c, seen):\n    seen.add((r, c))\n    queue = deque([(r, c)])\n    while queue:\n        cr, cc = queue.popleft()          # oldest cell first: rings\n        for nb in neighbors(grid, cr, cc):\n            if nb not in seen:\n                seen.add(nb)              # mark when it joins the queue\n                queue.append(nb)\n\n\ndef dfs_stack(grid, r, c, seen):\n    seen.add((r, c))\n    stack = [(r, c)]\n    while stack:\n        cr, cc = stack.pop()              # newest cell first: dives deep\n        for nb in neighbors(grid, cr, cc):\n            if nb not in seen:\n                seen.add(nb)\n                stack.append(nb)\n\n\ndef dfs_recursive(grid, r, c, seen):\n    seen.add((r, c))\n    for nb in neighbors(grid, r, c):\n        if nb not in seen:\n            dfs_recursive(grid, *nb, seen)\n\n\ndef count_islands(grid, flood=bfs):\n    if not grid or not grid[0]:\n        return 0\n    seen, islands = set(), 0\n    for r, row in enumerate(grid):\n        for c, cell in enumerate(row):\n            if cell == \"1\" and (r, c) not in seen:\n                islands += 1\n                flood(grid, r, c, seen)\n    return islands",
      "output": "",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "How many islands are in this grid?",
+      "ms": "How many islands are in this grid?"
+     },
+     "code": "1 0 1\n0 1 0\n1 0 1",
+     "lang": "text",
+     "options": [
+      {
+       "en": "1",
+       "ms": "1"
+      },
+      {
+       "en": "3",
+       "ms": "3"
+      },
+      {
+       "en": "5",
+       "ms": "5"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "Five. Diagonal cells don't connect, so every 1 is its own island.",
+      "ms": "Five. Diagonal cells don't connect, so every 1 is its own island."
+     }
+    },
+    {
+     "q": {
+      "en": "You have the BFS flood fill. What turns it into DFS?",
+      "ms": "You have the BFS flood fill. What turns it into DFS?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "Check diagonal neighbours too",
+       "ms": "Check diagonal neighbours too"
+      },
+      {
+       "en": "Use pop() instead of popleft()",
+       "ms": "Use pop() instead of popleft()"
+      },
+      {
+       "en": "Mark cells when they leave",
+       "ms": "Mark cells when they leave"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "Taking the newest cell (pop) instead of the oldest (popleft) makes the search dive deep.",
+      "ms": "Taking the newest cell (pop) instead of the oldest (popleft) makes the search dive deep."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Scan; new unseen land = new island",
+     "ms": "Scan; new unseen land = new island"
+    },
+    {
+     "en": "Flood fill marks the whole island",
+     "ms": "Flood fill marks the whole island"
+    },
+    {
+     "en": "BFS: queue, nearest cells first",
+     "ms": "BFS: queue, nearest cells first"
+    },
+    {
+     "en": "DFS: stack, dives deep, backtracks",
+     "ms": "DFS: stack, dives deep, backtracks"
+    },
+    {
+     "en": "Mark cells when they're added",
+     "ms": "Mark cells when they're added"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Mark cells when they join the queue",
+      "ms": "Mark cells when they join the queue"
+     },
+     "text": {
+      "en": "If you only mark a cell when it leaves the queue, the same cell can be queued more than once.",
+      "ms": "If you only mark a cell when it leaves the queue, the same cell can be queued more than once."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Recursion can crash on big islands",
+      "ms": "Recursion can crash on big islands"
+     },
+     "text": {
+      "en": "Python allows about 1,000 nested calls by default. A 100 × 100 all-land grid raises RecursionError.",
+      "ms": "Python allows about 1,000 nested calls by default. A 100 × 100 all-land grid raises RecursionError."
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/number-of-islands",
@@ -323,6 +698,160 @@
      "exit": 0
     }
    ],
+   "quiz": [
+    {
+     "q": {
+      "en": "Which handshake message contains the server's proof that it owns the private key?",
+      "ms": "Which handshake message contains the server's proof that it owns the private key?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "ServerHello",
+       "ms": "ServerHello"
+      },
+      {
+       "en": "Certificate",
+       "ms": "Certificate"
+      },
+      {
+       "en": "CertificateVerify",
+       "ms": "CertificateVerify"
+      },
+      {
+       "en": "Finished",
+       "ms": "Finished"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "The CertificateVerify message carries a signature over the handshake so far, proving possession of the private key.",
+      "ms": "The CertificateVerify message carries a signature over the handshake so far, proving possession of the private key."
+     }
+    },
+    {
+     "q": {
+      "en": "If an attacker steals the server’s private key tomorrow, can they decrypt a TLS 1.3 session recorded today?",
+      "ms": "If an attacker steals the server’s private key tomorrow, can they decrypt a TLS 1.3 session recorded today?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "Yes, because the key was used",
+       "ms": "Yes, because the key was used"
+      },
+      {
+       "en": "No, because the session used an ephemeral key",
+       "ms": "No, because the session used an ephemeral key"
+      },
+      {
+       "en": "Only if they also have the client’s private key",
+       "ms": "Only if they also have the client’s private key"
+      },
+      {
+       "en": "They can decrypt only the handshake",
+       "ms": "They can decrypt only the handshake"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "TLS 1.3 uses ephemeral Diffie‑Hellman, so the long‑term private key only signs the handshake. Traffic keys come from the one‑time DH secret, which the attacker never learns, providing forward secrecy.",
+      "ms": "TLS 1.3 uses ephemeral Diffie‑Hellman, so the long‑term private key only signs the handshake. Traffic keys come from the one‑time DH secret, which the attacker never learns, providing forward secrecy."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Shared secret from DH",
+     "ms": "Shared secret from DH"
+    },
+    {
+     "en": "HKDF derives keys",
+     "ms": "HKDF derives keys"
+    },
+    {
+     "en": "AEAD provides confidentiality and integrity",
+     "ms": "AEAD provides confidentiality and integrity"
+    },
+    {
+     "en": "Only handshake uses asymmetric crypto",
+     "ms": "Only handshake uses asymmetric crypto"
+    },
+    {
+     "en": "Keys discarded for forward secrecy",
+     "ms": "Keys discarded for forward secrecy"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "The padlock myth",
+      "ms": "The padlock myth"
+     },
+     "text": {
+      "en": "A valid certificate only means the connection is encrypted and the domain matches; it says nothing about the site’s content or intent.",
+      "ms": "A valid certificate only means the connection is encrypted and the domain matches; it says nothing about the site’s content or intent."
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "Why SAN matters",
+      "ms": "Why SAN matters"
+     },
+     "text": {
+      "en": "Browsers don’t look at the common name any more; they compare the hostname you typed against the SAN list. If the name you typed isn’t in that list, the browser throws a warning even if the certificate is otherwise valid. That’s why Let’s Encrypt includes every sub‑domain you request in the SAN, and why a single certificate can cover both example.com and www.example.com.",
+      "ms": "Browsers don’t look at the common name any more; they compare the hostname you typed against the SAN list. If the name you typed isn’t in that list, the browser throws a warning even if the certificate is otherwise valid. That’s why Let’s Encrypt includes every sub‑domain you request in the SAN, and why a single certificate can cover both example.com and www.example.com."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Self‑signed pitfalls",
+      "ms": "Self‑signed pitfalls"
+     },
+     "text": {
+      "en": "If you generate a self‑signed certificate, the browser sees a leaf signed by itself, not by any trusted root. It will display a full‑page warning instead of the padlock, because the chain cannot be verified against the built‑in trust store. That’s why internal services often add their own private root to every client.",
+      "ms": "If you generate a self‑signed certificate, the browser sees a leaf signed by itself, not by any trusted root. It will display a full‑page warning instead of the padlock, because the chain cannot be verified against the built‑in trust store. That’s why internal services often add their own private root to every client."
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "One‑Round‑Trip Fact",
+      "ms": "One‑Round‑Trip Fact"
+     },
+     "text": {
+      "en": "TLS 1.3 handshake completes in one RTT.",
+      "ms": "TLS 1.3 handshake completes in one RTT."
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "Ephemeral keys only",
+      "ms": "Ephemeral keys only"
+     },
+     "text": {
+      "en": "The mixture is the key_share. It comes from a fresh secret each connection; the certificate key only signs.",
+      "ms": "The mixture is the key_share. It comes from a fresh secret each connection; the certificate key only signs."
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "AEAD ciphers protect data",
+      "ms": "AEAD ciphers protect data"
+     },
+     "text": {
+      "en": "AES-128-GCM, AES-256-GCM or ChaCha20-Poly1305: encryption and integrity in one step.",
+      "ms": "AES-128-GCM, AES-256-GCM or ChaCha20-Poly1305: encryption and integrity in one step."
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/https-explained",
    "position": 1
   },
@@ -370,6 +899,129 @@
     }
    ],
    "code": [],
+   "quiz": [
+    {
+     "q": {
+      "en": "Which header tells the server which hostname the client wants when multiple sites share an IP address?",
+      "ms": "Which header tells the server which hostname the client wants when multiple sites share an IP address?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "User-Agent",
+       "ms": "User-Agent"
+      },
+      {
+       "en": "Accept",
+       "ms": "Accept"
+      },
+      {
+       "en": "Host",
+       "ms": "Host"
+      },
+      {
+       "en": "Cookie",
+       "ms": "Cookie"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "The Host header is mandatory in HTTP/1.1 and lets virtual hosting work, because the server can route the request to the right site based on that value.",
+      "ms": "The Host header is mandatory in HTTP/1.1 and lets virtual hosting work, because the server can route the request to the right site based on that value."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Browser decides: URL or search, HTTPS first",
+     "ms": "Browser decides: URL or search, HTTPS first"
+    },
+    {
+     "en": "DNS: caches, then root, TLD, authoritative",
+     "ms": "DNS: caches, then root, TLD, authoritative"
+    },
+    {
+     "en": "TCP + TLS 1.3, or one QUIC round trip",
+     "ms": "TCP + TLS 1.3, or one QUIC round trip"
+    },
+    {
+     "en": "Request often answered by a CDN edge",
+     "ms": "Request often answered by a CDN edge"
+    },
+    {
+     "en": "HTML → DOM + CSSOM → layout → paint",
+     "ms": "HTML → DOM + CSSOM → layout → paint"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Not everything is a URL",
+      "ms": "Not everything is a URL"
+     },
+     "text": {
+      "en": "A single word with no dot, like \"printer\", usually becomes a search.\nType \"printer/\" or the full \"http://printer\" to visit it.",
+      "ms": "A single word with no dot, like \"printer\", usually becomes a search.\nType \"printer/\" or the full \"http://printer\" to visit it."
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "DoH and DoT",
+      "ms": "DoH and DoT"
+     },
+     "text": {
+      "en": "Traditional DNS is clear text over UDP port 53. DoH wraps queries in HTTPS (port 443) and DoT uses TLS on port 853, protecting the lookup between you and the resolver.",
+      "ms": "Traditional DNS is clear text over UDP port 53. DoH wraps queries in HTTPS (port 443) and DoT uses TLS on port 853, protecting the lookup between you and the resolver."
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Why DNS is fast",
+      "ms": "Why DNS is fast"
+     },
+     "text": {
+      "en": "Every DNS answer carries a TTL.\nUntil it expires, the answer can come from a cache.",
+      "ms": "Every DNS answer carries a TTL.\nUntil it expires, the answer can come from a cache."
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "What about HTTP/3?",
+      "ms": "What about HTTP/3?"
+     },
+     "text": {
+      "en": "HTTP/3 runs over QUIC on UDP.\nTransport + TLS 1.3 handshake = one round trip.",
+      "ms": "HTTP/3 runs over QUIC on UDP.\nTransport + TLS 1.3 handshake = one round trip."
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Why keep-alive matters",
+      "ms": "Why keep-alive matters"
+     },
+     "text": {
+      "en": "Reusing a connection skips the TCP and TLS handshakes on later requests, so the browser can send the next GET right away.",
+      "ms": "Reusing a connection skips the TCP and TLS handshakes on later requests, so the browser can send the next GET right away."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Scripts can stall rendering",
+      "ms": "Scripts can stall rendering"
+     },
+     "text": {
+      "en": "<script> without async or defer pauses HTML parsing.\ndefer: runs in order after parsing. async: runs when downloaded.",
+      "ms": "<script> without async or defer pauses HTML parsing.\ndefer: runs in order after parsing. async: runs when downloaded."
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/type-a-url",
    "position": 2
   },
@@ -422,6 +1074,103 @@
     }
    ],
    "code": [],
+   "quiz": [
+    {
+     "q": {
+      "en": "A new comment is missing right after posting, then appears a moment later. Likely cause?",
+      "ms": "A new comment is missing right after posting, then appears a moment later. Likely cause?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "The load balancer",
+       "ms": "The load balancer"
+      },
+      {
+       "en": "Replication lag",
+       "ms": "Replication lag"
+      },
+      {
+       "en": "The CDN",
+       "ms": "The CDN"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "The write went to the primary, but the reload read from a replica that hadn't caught up.",
+      "ms": "The write went to the primary, but the reload read from a replica that hadn't caught up."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Split the web app and the database",
+     "ms": "Split the web app and the database"
+    },
+    {
+     "en": "Stateless servers behind a load balancer",
+     "ms": "Stateless servers behind a load balancer"
+    },
+    {
+     "en": "Cache hot reads, CDN for static files",
+     "ms": "Cache hot reads, CDN for static files"
+    },
+    {
+     "en": "Replicas for reads, queues for slow work",
+     "ms": "Replicas for reads, queues for slow work"
+    },
+    {
+     "en": "Shard last; measure first",
+     "ms": "Shard last; measure first"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Scale up first, but plan to scale out",
+      "ms": "Scale up first, but plan to scale out"
+     },
+     "text": {
+      "en": "Scaling up needs no code changes. Scaling out goes past one machine's ceiling, and works best with stateless servers.",
+      "ms": "Scaling up needs no code changes. Scaling out goes past one machine's ceiling, and works best with stateless servers."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Don't make the load balancer the new weak spot",
+      "ms": "Don't make the load balancer the new weak spot"
+     },
+     "text": {
+      "en": "One load balancer is one more single point of failure. Run it as a redundant pair or use a managed one.",
+      "ms": "One load balancer is one more single point of failure. Run it as a redundant pair or use a managed one."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "The hard part: stale data",
+      "ms": "The hard part: stale data"
+     },
+     "text": {
+      "en": "A cache can serve old values. Give entries an expiry time and delete or update them when the data changes.",
+      "ms": "A cache can serve old values. Give entries an expiry time and delete or update them when the data changes."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Replication lag",
+      "ms": "Replication lag"
+     },
+     "text": {
+      "en": "Replicas usually copy changes asynchronously, so they can be slightly behind the primary.",
+      "ms": "Replicas usually copy changes asynchronously, so they can be slightly behind the primary."
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/scale-to-1m",
    "position": 3
   },
@@ -557,6 +1306,130 @@
      "code": "mkdir -p camp/rubbish\ntouch camp/.gold camp/fake camp/rubbish/peel\nls -1 camp\nrm camp/fake\nrm camp/rubbish\nrm -r camp/rubbish\necho \"left:\"\nls -a camp",
      "output": "fake\nrubbish\nrm: cannot remove 'camp/rubbish': Is a directory\nleft:\n.\n..\n.gold",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "You are in /home/mia/demo/island/hut. Where does cd .. take you?",
+      "ms": "You are in /home/mia/demo/island/hut. Where does cd .. take you?"
+     },
+     "code": "",
+     "lang": "bash",
+     "options": [
+      {
+       "en": "/home/mia",
+       "ms": "/home/mia"
+      },
+      {
+       "en": "/home/mia/demo/island",
+       "ms": "/home/mia/demo/island"
+      },
+      {
+       "en": "/home/mia/demo/island/cave",
+       "ms": "/home/mia/demo/island/cave"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "Two dots mean the parent folder.",
+      "ms": "Two dots mean the parent folder."
+     }
+    },
+    {
+     "q": {
+      "en": "How many files does this make?",
+      "ms": "How many files does this make?"
+     },
+     "code": "touch Map map",
+     "lang": "bash",
+     "options": [
+      {
+       "en": "One",
+       "ms": "One"
+      },
+      {
+       "en": "Two",
+       "ms": "Two"
+      },
+      {
+       "en": "It is an error",
+       "ms": "It is an error"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "Linux treats Map and map as different names.",
+      "ms": "Linux treats Map and map as different names."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "ls, pwd and cd: look, locate, walk",
+     "ms": "ls, pwd and cd: look, locate, walk"
+    },
+    {
+     "en": "Leading slash: absolute; ~ is home; others: relative",
+     "ms": "Leading slash: absolute; ~ is home; others: relative"
+    },
+    {
+     "en": "mkdir -p, touch, cp -r and mv build and arrange",
+     "ms": "mkdir -p, touch, cp -r and mv build and arrange"
+    },
+    {
+     "en": "Capitals matter, and a first dot hides a name",
+     "ms": "Capitals matter, and a first dot hides a name"
+    },
+    {
+     "en": "Look with ls before rm or rm -r",
+     "ms": "Look with ls before rm or rm -r"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Lost? Two questions",
+      "ms": "Lost? Two questions"
+     },
+     "text": {
+      "en": "pwd: where am I? Then: does my path start with a slash?",
+      "ms": "pwd: where am I? Then: does my path start with a slash?"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Make it ask",
+      "ms": "Make it ask"
+     },
+     "text": {
+      "en": "mv -i and cp -i ask before replacing a file",
+      "ms": "mv -i and cp -i ask before replacing a file"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "The two extra dots",
+      "ms": "The two extra dots"
+     },
+     "text": {
+      "en": ". is this folder, .. is its parent; every folder lists both",
+      "ms": ". is this folder, .. is its parent; every folder lists both"
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "rm has no bin",
+      "ms": "rm has no bin"
+     },
+     "text": {
+      "en": "Removed means removed; nothing lands in a recycle bin",
+      "ms": "Removed means removed; nothing lands in a recycle bin"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/linux-beginner-1-files",
@@ -706,6 +1579,119 @@
      "code": "printf '%s\\n' mon,bun,3 mon,pie,12 mon,tea,2 > till.log\nprintf '%s\\n' tue,Bun,3 tue,cake,20 >> till.log\nprintf '%s\\n' wed,bun,3 wed,tea,2 wed,tea,2 >> till.log\necho \"ignoring case\"\ncut -d , -f 2 till.log | sort -f | uniq -c -i |\n  sort -nr",
      "output": "ignoring case\n      3 tea\n      3 Bun\n      1 pie\n      1 cake",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "The log has three bun sales, but grep bun found two. Why?",
+      "ms": "The log has three bun sales, but grep bun found two. Why?"
+     },
+     "code": "printf '%s\\n' mon,bun,3 mon,pie,12 mon,tea,2 > till.log\nprintf '%s\\n' tue,Bun,3 tue,cake,20 >> till.log\nprintf '%s\\n' wed,bun,3 wed,tea,2 wed,tea,2 >> till.log",
+     "lang": "bash",
+     "options": [
+      {
+       "en": "grep stops after two",
+       "ms": "grep stops after two"
+      },
+      {
+       "en": "One line says Bun",
+       "ms": "One line says Bun"
+      },
+      {
+       "en": "The commas got in the way",
+       "ms": "The commas got in the way"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "grep is case sensitive unless you add -i.",
+      "ms": "grep is case sensitive unless you add -i."
+     }
+    },
+    {
+     "q": {
+      "en": "sort is given 3, 12, 2 and 20. Which comes out first?",
+      "ms": "sort is given 3, 12, 2 and 20. Which comes out first?"
+     },
+     "code": "printf '%s\\n' 3 12 2 20 > prices.txt\nsort prices.txt",
+     "lang": "bash",
+     "options": [
+      {
+       "en": "2",
+       "ms": "2"
+      },
+      {
+       "en": "3",
+       "ms": "3"
+      },
+      {
+       "en": "12",
+       "ms": "12"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "Plain sort compares text, so 1 comes before 2 and 3.",
+      "ms": "Plain sort compares text, so 1 comes before 2 and 3."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "cat, head -n, tail -n and wc -l show a file",
+     "ms": "cat, head -n, tail -n and wc -l show a file"
+    },
+    {
+     "en": "grep finds lines: -n numbers, -i any case, -c counts",
+     "ms": "grep finds lines: -n numbers, -i any case, -c counts"
+    },
+    {
+     "en": "cut -d -f picks a column; sort -n orders numbers",
+     "ms": "cut -d -f picks a column; sort -n orders numbers"
+    },
+    {
+     "en": "sort before uniq -c",
+     "ms": "sort before uniq -c"
+    },
+    {
+     "en": "> replaces, >> adds, < reads, | connects",
+     "ms": "> replaces, >> adds, < reads, | connects"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Peek before you print",
+      "ms": "Peek before you print"
+     },
+     "text": {
+      "en": "head first; cat only when you know the file is short",
+      "ms": "head first; cat only when you know the file is short"
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "grep looks inside words",
+      "ms": "grep looks inside words"
+     },
+     "text": {
+      "en": "grep 2 till.log also finds 12 and 20",
+      "ms": "grep 2 till.log also finds 12 and 20"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "Build a chain one link at a time",
+      "ms": "Build a chain one link at a time"
+     },
+     "text": {
+      "en": "Run the first command, look, then add the next bar",
+      "ms": "Run the first command, look, then add the next bar"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/linux-beginner-2-text",
@@ -876,6 +1862,97 @@
      "code": "touch plans.txt\ncat > backup.sh <<'EOF'\n#!/bin/bash\nsave() {\n  if cp \"$1\" backup; then\n    echo \"saved $1\"\n  else\n    echo \"NOT saved: $1\"; status=1\n  fi\n}\nstatus=0\nmkdir -p backup || exit 1\nfor file in \"$@\"; do save \"$file\"; done\nexit \"$status\"\nEOF\nchmod +x backup.sh\n./backup.sh plans.txt plnas.txt || echo \"not all\"",
      "output": "saved plans.txt\ncp: cannot stat 'plnas.txt': No such file or directory\nNOT saved: plnas.txt\nnot all",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "What does bash do with this line?",
+      "ms": "What does bash do with this line?"
+     },
+     "code": "to = backup",
+     "lang": "bash",
+     "options": [
+      {
+       "en": "Stores backup in to",
+       "ms": "Stores backup in to"
+      },
+      {
+       "en": "Runs a command called to",
+       "ms": "Runs a command called to"
+      },
+      {
+       "en": "Compares the two words",
+       "ms": "Compares the two words"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "Spaces make three words, and the first is the command.",
+      "ms": "Spaces make three words, and the first is the command."
+     }
+    },
+    {
+     "q": {
+      "en": "plans.txt exists. What is printed at the end?",
+      "ms": "plans.txt exists. What is printed at the end?"
+     },
+     "code": "touch plans.txt\nif [-f plans.txt]; then\n  echo \"found\"\nelse\n  echo \"not found\"\nfi",
+     "lang": "bash",
+     "options": [
+      {
+       "en": "found",
+       "ms": "found"
+      },
+      {
+       "en": "not found",
+       "ms": "not found"
+      },
+      {
+       "en": "Nothing",
+       "ms": "Nothing"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "[-f is not a command, so the test fails.",
+      "ms": "[-f is not a command, so the test fails."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "A shebang and chmod +x make a script a command",
+     "ms": "A shebang and chmod +x make a script a command"
+    },
+    {
+     "en": "bash looks for bare names in PATH",
+     "ms": "bash looks for bare names in PATH"
+    },
+    {
+     "en": "name=value, then \"$name\" in double quotes",
+     "ms": "name=value, then \"$name\" in double quotes"
+    },
+    {
+     "en": "$1, $2 and \"$@\" are the arguments",
+     "ms": "$1, $2 and \"$@\" are the arguments"
+    },
+    {
+     "en": "if acts on an exit status: [ ... ] or cp itself",
+     "ms": "if acts on an exit status: [ ... ] or cp itself"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Ask bash to proofread",
+      "ms": "Ask bash to proofread"
+     },
+     "text": {
+      "en": "bash -n script.sh checks the grammar without running it",
+      "ms": "bash -n script.sh checks the grammar without running it"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/linux-beginner-3-scripts",
@@ -1118,6 +2195,119 @@
      "exit": 0
     }
    ],
+   "quiz": [
+    {
+     "q": {
+      "en": "What does this line print?",
+      "ms": "What does this line print?"
+     },
+     "code": "true && false || echo \"surprise\"",
+     "lang": "bash",
+     "options": [
+      {
+       "en": "Nothing",
+       "ms": "Nothing"
+      },
+      {
+       "en": "surprise",
+       "ms": "surprise"
+      },
+      {
+       "en": "An error",
+       "ms": "An error"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "|| looks at the last status, and that was false's.",
+      "ms": "|| looks at the last status, and that was false's."
+     }
+    },
+    {
+     "q": {
+      "en": "So quotes everywhere? What does ls \"*.txt\" do here?",
+      "ms": "So quotes everywhere? What does ls \"*.txt\" do here?"
+     },
+     "code": "touch a.txt b.txt\nls \"*.txt\"",
+     "lang": "bash",
+     "options": [
+      {
+       "en": "Lists a.txt and b.txt",
+       "ms": "Lists a.txt and b.txt"
+      },
+      {
+       "en": "Cannot find *.txt",
+       "ms": "Cannot find *.txt"
+      },
+      {
+       "en": "Lists every file",
+       "ms": "Lists every file"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "Inside quotes a star is just a star.",
+      "ms": "Inside quotes a star is just a star."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "* and ? match files; { } makes names",
+     "ms": "* and ? match files; { } makes names"
+    },
+    {
+     "en": "$( ), && and || connect commands",
+     "ms": "$( ), && and || connect commands"
+    },
+    {
+     "en": "2>&1 catches errors; loops repeat, after a rehearsal",
+     "ms": "2>&1 catches errors; loops repeat, after a rehearsal"
+    },
+    {
+     "en": "find walks, xargs feeds names",
+     "ms": "find walks, xargs feeds names"
+    },
+    {
+     "en": "Tab, Ctrl+C, Ctrl+R, and quotes around \"$variables\"",
+     "ms": "Tab, Ctrl+C, Ctrl+R, and quotes around \"$variables\""
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "8. When not to: big answers",
+      "ms": "8. When not to: big answers"
+     },
+     "text": {
+      "en": "Big results, or file lists: use a pipe or a wildcard instead",
+      "ms": "Big results, or file lists: use a pipe or a wildcard instead"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "4. When not to: one folder",
+      "ms": "4. When not to: one folder"
+     },
+     "text": {
+      "en": "One known folder: ls is enough. And quote find's pattern",
+      "ms": "One known folder: ls is enough. And quote find's pattern"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "3. When not to: strange names",
+      "ms": "3. When not to: strange names"
+     },
+     "text": {
+      "en": "Use -print0 and -0 for names you don't control",
+      "ms": "Use -print0 and -0 for names you don't control"
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/linux-beginner-4-tips",
    "position": 4
   },
@@ -1260,6 +2450,189 @@
      "exit": 1
     }
    ],
+   "quiz": [
+    {
+     "q": {
+      "en": "Round 2: what does this print?",
+      "ms": "Round 2: what does this print?"
+     },
+     "code": "score = 8\nbest = score\nscore = 10\nprint(best, score)",
+     "lang": "python",
+     "options": [
+      {
+       "en": "10 10",
+       "ms": "10 10"
+      },
+      {
+       "en": "8 10",
+       "ms": "8 10"
+      },
+      {
+       "en": "8 8",
+       "ms": "8 8"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "best still points at 8; only score was moved.",
+      "ms": "best still points at 8; only score was moved."
+     }
+    },
+    {
+     "q": {
+      "en": "Round 4: what appears?",
+      "ms": "Round 4: what appears?"
+     },
+     "code": "print(\"2\" + \"2\")\nprint(2 + 2)",
+     "lang": "python",
+     "options": [
+      {
+       "en": "4, then 4",
+       "ms": "4, then 4"
+      },
+      {
+       "en": "22, then 4",
+       "ms": "22, then 4"
+      },
+      {
+       "en": "An error",
+       "ms": "An error"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "Text plus text joins; number plus number adds.",
+      "ms": "Text plus text joins; number plus number adds."
+     }
+    },
+    {
+     "q": {
+      "en": "Round 5: text plus a number. What happens?",
+      "ms": "Round 5: text plus a number. What happens?"
+     },
+     "code": "score = 8\nprint(\"Score: \" + score)",
+     "lang": "python",
+     "options": [
+      {
+       "en": "Score: 8",
+       "ms": "Score: 8"
+      },
+      {
+       "en": "Score: score",
+       "ms": "Score: score"
+      },
+      {
+       "en": "It stops with an error",
+       "ms": "It stops with an error"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "Python won't guess whether you want to join or add.",
+      "ms": "Python won't guess whether you want to join or add."
+     }
+    },
+    {
+     "q": {
+      "en": "Round 7: what is 0.1 + 0.2?",
+      "ms": "Round 7: what is 0.1 + 0.2?"
+     },
+     "code": "print(0.1 + 0.2)",
+     "lang": "python",
+     "options": [
+      {
+       "en": "0.3",
+       "ms": "0.3"
+      },
+      {
+       "en": "0.30000000000000004",
+       "ms": "0.30000000000000004"
+      },
+      {
+       "en": "An error",
+       "ms": "An error"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "Floats store most decimals approximately.",
+      "ms": "Floats store most decimals approximately."
+     }
+    },
+    {
+     "q": {
+      "en": "Round 10: age is 16. What prints?",
+      "ms": "Round 10: age is 16. What prints?"
+     },
+     "code": "age = 16\nif age >= 18:\n    print(\"You can vote.\")\n    print(\"Bring your ID.\")\nprint(\"Done\")",
+     "lang": "python",
+     "options": [
+      {
+       "en": "All three lines",
+       "ms": "All three lines"
+      },
+      {
+       "en": "Nothing at all",
+       "ms": "Nothing at all"
+      },
+      {
+       "en": "Only Done",
+       "ms": "Only Done"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "Done isn't indented, so it isn't part of the if.",
+      "ms": "Done isn't indented, so it isn't part of the if."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "= attaches a name once; it doesn't link names",
+     "ms": "= attaches a name once; it doesn't link names"
+    },
+    {
+     "en": "Quotes make text; type() tells you the kind",
+     "ms": "Quotes make text; type() tells you the kind"
+    },
+    {
+     "en": "+ joins text and adds numbers",
+     "ms": "+ joins text and adds numbers"
+    },
+    {
+     "en": "/ gives a float, // rounds down, % is the remainder",
+     "ms": "/ gives a float, // rounds down, % is the remainder"
+    },
+    {
+     "en": "Indentation decides what belongs to the if",
+     "ms": "Indentation decides what belongs to the if"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "info",
+     "title": {
+      "en": "Read = from right to left",
+      "ms": "Read = from right to left"
+     },
+     "text": {
+      "en": "Work out the right side first, then attach the name on the left",
+      "ms": "Work out the right side first, then attach the name on the left"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Rounding for people",
+      "ms": "Rounding for people"
+     },
+     "text": {
+      "en": "round(value, 2) rounds to at most two decimals",
+      "ms": "round(value, 2) rounds to at most two decimals"
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/python-beginner-1-basics",
    "position": 1
   },
@@ -1398,6 +2771,119 @@
      "code": "menu = {\"tea\": 2, \"cake\": 4, \"coffee\": 3}\norder = [\"tea\", \"cake\", \"pizza\", \"coffee\"]\ntotal = 0\nfor item in order:\n    price = menu.get(item)\n    if price is None:\n        print(item, \"- sold out\")\n    else:\n        print(item, price)\n        total = total + price\nif total >= 5:\n    total = total - 1\nprint(\"Pay:\", total)\nfor item, price in menu.items():\n    print(\"menu:\", item, price)",
      "output": "tea 2\ncake 4\npizza - sold out\ncoffee 3\nPay: 8\nmenu: tea 2\nmenu: cake 4\nmenu: coffee 3",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "Three items. What does order[3] print?",
+      "ms": "Three items. What does order[3] print?"
+     },
+     "code": "order = [\"tea\", \"cake\", \"coffee\"]\nprint(order[3])",
+     "lang": "python",
+     "options": [
+      {
+       "en": "coffee",
+       "ms": "coffee"
+      },
+      {
+       "en": "nothing",
+       "ms": "nothing"
+      },
+      {
+       "en": "an error",
+       "ms": "an error"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "The positions are 0, 1 and 2. There is no 3.",
+      "ms": "The positions are 0, 1 and 2. There is no 3."
+     }
+    },
+    {
+     "q": {
+      "en": "Total is 12. What does this till charge?",
+      "ms": "Total is 12. What does this till charge?"
+     },
+     "code": "total = 12\nif total >= 5:\n    discount = 1\nelif total >= 10:\n    discount = 2\nelse:\n    discount = 0\nprint(\"Pay:\", total - discount)",
+     "lang": "python",
+     "options": [
+      {
+       "en": "10",
+       "ms": "10"
+      },
+      {
+       "en": "11",
+       "ms": "11"
+      },
+      {
+       "en": "12",
+       "ms": "12"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "The first true test wins, so the second is never reached.",
+      "ms": "The first true test wins, so the second is never reached."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Lists keep values in order, from position 0",
+     "ms": "Lists keep values in order, from position 0"
+    },
+    {
+     "en": "for visits each item; while repeats until it stops",
+     "ms": "for visits each item; while repeats until it stops"
+    },
+    {
+     "en": "Dictionaries look up a value by its key",
+     "ms": "Dictionaries look up a value by its key"
+    },
+    {
+     "en": "get handles a missing key; brackets raise KeyError",
+     "ms": "get handles a missing key; brackets raise KeyError"
+    },
+    {
+     "en": "The first true test in if and elif wins",
+     "ms": "The first true test in if and elif wins"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Two ways to reach the last item",
+      "ms": "Two ways to reach the last item"
+     },
+     "text": {
+      "en": "Use order[-1] for the last item, or stop at len(order) - 1",
+      "ms": "Use order[-1] for the last item, or stop at len(order) - 1"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "Quiet bugs need your own check",
+      "ms": "Quiet bugs need your own check"
+     },
+     "text": {
+      "en": "Put the strictest test first, then try one value for every branch",
+      "ms": "Put the strictest test first, then try one value for every branch"
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Forgetting the way out",
+      "ms": "Forgetting the way out"
+     },
+     "text": {
+      "en": "A while True loop needs a break that really happens",
+      "ms": "A while True loop needs a break that really happens"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/python-beginner-2-lists-loops",
@@ -1552,6 +3038,70 @@
      "code": "menu = {\"tea\": 2, \"cake\": 4}\n\ndef bill(order, discount=0):\n    total = 0\n    for item in order:\n        total = total + menu.get(item, 0)\n    return total - discount\n\ndef read_coins(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\ndue = bill([\"tea\", \"cake\"], discount=1)\npaid = read_coins(\"10\")\nprint(f\"due {due}, change {paid - due}\")",
      "output": "due 5, change 5",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "A function has no return. What does calling it give back?",
+      "ms": "A function has no return. What does calling it give back?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "0",
+       "ms": "0"
+      },
+      {
+       "en": "None",
+       "ms": "None"
+      },
+      {
+       "en": "Whatever it printed",
+       "ms": "Whatever it printed"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "Without a return, the result is None.",
+      "ms": "Without a return, the result is None."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Written twice? Make it a function",
+     "ms": "Written twice? Make it a function"
+    },
+    {
+     "en": "Return answers; don't only print them",
+     "ms": "Return answers; don't only print them"
+    },
+    {
+     "en": "Defaults and keyword arguments make calls clear",
+     "ms": "Defaults and keyword arguments make calls clear"
+    },
+    {
+     "en": "Variables inside a function stay inside",
+     "ms": "Variables inside a function stay inside"
+    },
+    {
+     "en": "Catch only the error you expect",
+     "ms": "Catch only the error you expect"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Two import styles, one rule of thumb",
+      "ms": "Two import styles, one rule of thumb"
+     },
+     "text": {
+      "en": "math.ceil shows where a function came from",
+      "ms": "math.ceil shows where a function came from"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/python-beginner-3-functions",
@@ -1719,6 +3269,81 @@
      "exit": 0
     }
    ],
+   "quiz": [
+    {
+     "q": {
+      "en": "The list is empty. What does all(...) give for it?",
+      "ms": "The list is empty. What does all(...) give for it?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "True",
+       "ms": "True"
+      },
+      {
+       "en": "False",
+       "ms": "False"
+      },
+      {
+       "en": "An error",
+       "ms": "An error"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "No item breaks the rule, so all() of nothing is True.",
+      "ms": "No item breaks the rule, so all() of nothing is True."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Comprehensions, enumerate and zip for loops",
+     "ms": "Comprehensions, enumerate and zip for loops"
+    },
+    {
+     "en": "Swap, unpack, sort with a key, split and join",
+     "ms": "Swap, unpack, sort with a key, split and join"
+    },
+    {
+     "en": "any, all, sum and Counter for whole lists",
+     "ms": "any, all, sum and Counter for whole lists"
+    },
+    {
+     "en": "f-string formats and slices for text",
+     "ms": "f-string formats and slices for text"
+    },
+    {
+     "en": "with closes files for you",
+     "ms": "with closes files for you"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "sorted() or .sort()?",
+      "ms": "sorted() or .sort()?"
+     },
+     "text": {
+      "en": "sorted(x) gives a new list; x.sort() changes x and returns None",
+      "ms": "sorted(x) gives a new list; x.sort() changes x and returns None"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "Reading code beats typing code",
+      "ms": "Reading code beats typing code"
+     },
+     "text": {
+      "en": "A line is written once and read many times",
+      "ms": "A line is written once and read many times"
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/python-beginner-4-tips",
    "position": 4
   },
@@ -1819,6 +3444,130 @@
      "code": "import copy\n\na = [[1]]\nb = copy.deepcopy(a)\nb[0].append(2)\nprint(a)\nprint(b)\nprint(a[0] is b[0])",
      "output": "[[1]]\n[[1, 2]]\nFalse",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "When does \"default evaluated\" print?",
+      "ms": "When does \"default evaluated\" print?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "Once, before \"definition finished\"",
+       "ms": "Once, before \"definition finished\""
+      },
+      {
+       "en": "Twice, once per call",
+       "ms": "Twice, once per call"
+      },
+      {
+       "en": "Once, on the first call",
+       "ms": "Once, on the first call"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "The default is evaluated when the def line runs, once.",
+      "ms": "The default is evaluated when the def line runs, once."
+     }
+    },
+    {
+     "q": {
+      "en": "Which line gives b its own outer list, but the same inner lists?",
+      "ms": "Which line gives b its own outer list, but the same inner lists?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "b = a",
+       "ms": "b = a"
+      },
+      {
+       "en": "b = copy.copy(a)",
+       "ms": "b = copy.copy(a)"
+      },
+      {
+       "en": "b = copy.deepcopy(a)",
+       "ms": "b = copy.deepcopy(a)"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "A shallow copy is a new outer list with shared insides.",
+      "ms": "A shallow copy is a new outer list with shared insides."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Assignment adds a label; it doesn't copy",
+     "ms": "Assignment adds a label; it doesn't copy"
+    },
+    {
+     "en": "== compares values, is compares identity",
+     "ms": "== compares values, is compares identity"
+    },
+    {
+     "en": "Defaults are made once, when def runs",
+     "ms": "Defaults are made once, when def runs"
+    },
+    {
+     "en": "Use None, and make the list inside",
+     "ms": "Use None, and make the list inside"
+    },
+    {
+     "en": "copy.copy shares the insides; deepcopy doesn't",
+     "ms": "copy.copy shares the insides; deepcopy doesn't"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "info",
+     "title": {
+      "en": "Which one do you want?",
+      "ms": "Which one do you want?"
+     },
+     "text": {
+      "en": "== for \"same value\", is for \"same object\", and is None for None",
+      "ms": "== for \"same value\", is for \"same object\", and is None for None"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Look at the stored default yourself",
+      "ms": "Look at the stored default yourself"
+     },
+     "text": {
+      "en": "add.__defaults__ shows the values a function keeps",
+      "ms": "add.__defaults__ shows the values a function keeps"
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "The fix that isn't",
+      "ms": "The fix that isn't"
+     },
+     "text": {
+      "en": "items = items or [] also replaces an empty list the caller passed in",
+      "ms": "items = items or [] also replaces an empty list the caller passed in"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "Are all defaults dangerous?",
+      "ms": "Are all defaults dangerous?"
+     },
+     "text": {
+      "en": "Numbers, text, True and None are safe; lists, dicts and sets are the risky ones",
+      "ms": "Numbers, text, True and None are safe; lists, dicts and sets are the risky ones"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/python-mutable-defaults",
@@ -1947,6 +3696,119 @@
      "code": "lines = [\"tea 2\", \"\", \"cake 4\"]\nfull = (x for x in lines if x)\nprices = (int(x.split()[1]) for x in full)\nprint(sum(prices))",
      "output": "6",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "A generator has two yields. How many next() calls until StopIteration?",
+      "ms": "A generator has two yields. How many next() calls until StopIteration?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "1",
+       "ms": "1"
+      },
+      {
+       "en": "2",
+       "ms": "2"
+      },
+      {
+       "en": "3",
+       "ms": "3"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "Two succeed; the third finds the end.",
+      "ms": "Two succeed; the third finds the end."
+     }
+    },
+    {
+     "q": {
+      "en": "What would list(naturals()) do?",
+      "ms": "What would list(naturals()) do?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "Return an empty list",
+       "ms": "Return an empty list"
+      },
+      {
+       "en": "Raise StopIteration",
+       "ms": "Raise StopIteration"
+      },
+      {
+       "en": "Never finish",
+       "ms": "Never finish"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "list() asks for everything, and there is no end.",
+      "ms": "list() asks for everything, and there is no end."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Calling a generator function runs none of its body",
+     "ms": "Calling a generator function runs none of its body"
+    },
+    {
+     "en": "next() runs to the next yield, then pauses",
+     "ms": "next() runs to the next yield, then pauses"
+    },
+    {
+     "en": "The end raises StopIteration; for handles it",
+     "ms": "The end raises StopIteration; for handles it"
+    },
+    {
+     "en": "Generators are single-use",
+     "ms": "Generators are single-use"
+    },
+    {
+     "en": "islice takes a few from an endless one",
+     "ms": "islice takes a few from an endless one"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "info",
+     "title": {
+      "en": "return or yield?",
+      "ms": "return or yield?"
+     },
+     "text": {
+      "en": "return ends the call; yield hands over a value and waits",
+      "ms": "return ends the call; yield hands over a value and waits"
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "The empty second loop",
+      "ms": "The empty second loop"
+     },
+     "text": {
+      "en": "If you need the values twice, store them: values = list(gen)",
+      "ms": "If you need the values twice, store them: values = list(gen)"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Give the caller a function, not a generator",
+      "ms": "Give the caller a function, not a generator"
+     },
+     "text": {
+      "en": "Each call to the function makes a fresh generator",
+      "ms": "Each call to the function makes a fresh generator"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/python-generators",
@@ -2082,6 +3944,130 @@
      "exit": 0
     }
    ],
+   "quiz": [
+    {
+     "q": {
+      "en": "After greet = exclaim(greet), what does the name greet refer to?",
+      "ms": "After greet = exclaim(greet), what does the name greet refer to?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "The original function",
+       "ms": "The original function"
+      },
+      {
+       "en": "The wrapper",
+       "ms": "The wrapper"
+      },
+      {
+       "en": "The text hello!",
+       "ms": "The text hello!"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "exclaim returned wrapper, and greet is now its name.",
+      "ms": "exclaim returned wrapper, and greet is now its name."
+     }
+    },
+    {
+     "q": {
+      "en": "Why are three layers needed here?",
+      "ms": "Why are three layers needed here?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "Python requires it for strings",
+       "ms": "Python requires it for strings"
+      },
+      {
+       "en": "One layer holds the setting, one the function, one the call",
+       "ms": "One layer holds the setting, one the function, one the call"
+      },
+      {
+       "en": "The first layer runs once per call",
+       "ms": "The first layer runs once per call"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "repeat(3) gives a decorator; that gives the wrapper.",
+      "ms": "repeat(3) gives a decorator; that gives the wrapper."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Functions can be passed and returned",
+     "ms": "Functions can be passed and returned"
+    },
+    {
+     "en": "@d above a def means f = d(f)",
+     "ms": "@d above a def means f = d(f)"
+    },
+    {
+     "en": "Wrappers pass on *args, **kwargs, and return",
+     "ms": "Wrappers pass on *args, **kwargs, and return"
+    },
+    {
+     "en": "functools.wraps keeps the name and docstring",
+     "ms": "functools.wraps keeps the name and docstring"
+    },
+    {
+     "en": "Applied bottom-up, run top-down",
+     "ms": "Applied bottom-up, run top-down"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "info",
+     "title": {
+      "en": "A strong answer mentions the closure",
+      "ms": "A strong answer mentions the closure"
+     },
+     "text": {
+      "en": "add remembers n after make_adder has finished",
+      "ms": "add remembers n after make_adder has finished"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "How to read any decorator out loud",
+      "ms": "How to read any decorator out loud"
+     },
+     "text": {
+      "en": "\"Define it, pass it through, keep what comes back\"",
+      "ms": "\"Define it, pass it through, keep what comes back\""
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "The forgotten return",
+      "ms": "The forgotten return"
+     },
+     "text": {
+      "en": "Without return in the wrapper, every decorated function gives back None",
+      "ms": "Without return in the wrapper, every decorated function gives back None"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "When should you not write one?",
+      "ms": "When should you not write one?"
+     },
+     "text": {
+      "en": "If only one function needs it, plain code inside that function is clearer",
+      "ms": "If only one function needs it, plain code inside that function is clearer"
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/python-decorators",
    "position": 7
   },
@@ -2206,6 +4192,92 @@
      "code": "from contextlib import suppress\n\nwith suppress(ValueError):\n    int(\"abc\")\n    print(\"never printed\")\nprint(\"carried on\")",
      "output": "carried on",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "__exit__ has no return line and the block raises. What happens to the error?",
+      "ms": "__exit__ has no return line and the block raises. What happens to the error?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "It is suppressed",
+       "ms": "It is suppressed"
+      },
+      {
+       "en": "It carries on after __exit__ runs",
+       "ms": "It carries on after __exit__ runs"
+      },
+      {
+       "en": "__exit__ is skipped",
+       "ms": "__exit__ is skipped"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "No return means None, which is not true, so the error continues.",
+      "ms": "No return means None, which is not true, so the error continues."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "with calls __enter__; after that, __exit__ always runs",
+     "ms": "with calls __enter__; after that, __exit__ always runs"
+    },
+    {
+     "en": "__exit__ sees the error; returning True hides it",
+     "ms": "__exit__ sees the error; returning True hides it"
+    },
+    {
+     "en": "@contextmanager: setup, yield, cleanup",
+     "ms": "@contextmanager: setup, yield, cleanup"
+    },
+    {
+     "en": "Put try/finally around the yield",
+     "ms": "Put try/finally around the yield"
+    },
+    {
+     "en": "Several managers close in reverse order",
+     "ms": "Several managers close in reverse order"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "info",
+     "title": {
+      "en": "What with promises",
+      "ms": "What with promises"
+     },
+     "text": {
+      "en": "Call __enter__, run the block, then call __exit__",
+      "ms": "Call __enter__, run the block, then call __exit__"
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Return True is a loaded gesture",
+      "ms": "Return True is a loaded gesture"
+     },
+     "text": {
+      "en": "It swallows every error the block raises, unless you check the kind first",
+      "ms": "It swallows every error the block raises, unless you check the kind first"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "Why reverse is the sensible order",
+      "ms": "Why reverse is the sensible order"
+     },
+     "text": {
+      "en": "The second may depend on the first, so it must be closed first",
+      "ms": "The second may depend on the first, so it must be closed first"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/python-context-managers",
