@@ -71,6 +71,13 @@
    ],
    "code": [
     {
+     "title": "run_tests.sh",
+     "lang": "bash",
+     "code": "#!/bin/sh\n# Run the tests in this folder: ./run_tests.sh (works from any directory). Nothing to install.\ncd \"$(dirname \"$0\")\" || exit 1\nfor py in python3 python py; do\n  if \"$py\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then\n    exec \"$py\" ../run_tests.py .\n  fi\ndone\necho \"Python 3.8+ was not found. Get it from https://www.python.org/downloads/\" >&2\nexit 1",
+     "output": "",
+     "exit": 0
+    },
+    {
      "title": "solution.py",
      "lang": "python",
      "code": "def two_sum_brute(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []\n\n\ndef two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        need = target - num\n        if need in seen:\n            return [seen[need], i]\n        seen[num] = i\n    return []",
@@ -216,6 +223,13 @@
    ],
    "code": [
     {
+     "title": "run_tests.sh",
+     "lang": "bash",
+     "code": "#!/bin/sh\n# Run the tests in this folder: ./run_tests.sh (works from any directory). Nothing to install.\ncd \"$(dirname \"$0\")\" || exit 1\nfor py in python3 python py; do\n  if \"$py\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then\n    exec \"$py\" ../run_tests.py .\n  fi\ndone\necho \"Python 3.8+ was not found. Get it from https://www.python.org/downloads/\" >&2\nexit 1",
+     "output": "",
+     "exit": 0
+    },
+    {
      "title": "solution.py",
      "lang": "python",
      "code": "def longest_substring_bruteforce(s: str) -> int:\n    \"\"\"Return length of longest substring without repeating characters using O(n^2) check.\"\"\"\n    n = len(s)\n    best = 0\n    for i in range(n):\n        seen = set()\n        for j in range(i, n):\n            if s[j] in seen:\n                break\n            seen.add(s[j])\n            best = max(best, j - i + 1)\n    return best\n\ndef longest_substring_window(s: str) -> int:\n    \"\"\"Return length of longest substring without repeating characters using sliding window.\"\"\"\n    last = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best",
@@ -357,6 +371,13 @@
    ],
    "code": [
     {
+     "title": "run_tests.sh",
+     "lang": "bash",
+     "code": "#!/bin/sh\n# Run the tests in this folder: ./run_tests.sh (works from any directory). Nothing to install.\ncd \"$(dirname \"$0\")\" || exit 1\nfor py in python3 python py; do\n  if \"$py\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then\n    exec \"$py\" ../run_tests.py .\n  fi\ndone\necho \"Python 3.8+ was not found. Get it from https://www.python.org/downloads/\" >&2\nexit 1",
+     "output": "",
+     "exit": 0
+    },
+    {
      "title": "solution.py",
      "lang": "python",
      "code": "def binary_search(a: list[int], target: int) -> int:\n    \"\"\"Closed interval [lo, hi]: return an index of target in sorted a, or -1.\"\"\"\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\n\ndef search_first(a: list[int], target: int) -> int:\n    \"\"\"Half-open interval [lo, hi): return the FIRST index of target in sorted a, or -1.\"\"\"\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo if lo < len(a) and a[lo] == target else -1",
@@ -465,5 +486,5 @@
    "position": 3
   }
  ],
- "checked": "2026-11-28T17:00:56Z"
+ "checked": "2026-11-28T17:43:32Z"
 }
