@@ -78,6 +78,96 @@
      "exit": 0
     }
    ],
+   "quiz": [
+    {
+     "q": {
+      "en": "What does this return?",
+      "ms": "What does this return?"
+     },
+     "code": "two_sum([3, 2, 4], 6)",
+     "lang": "python",
+     "options": [
+      {
+       "en": "[0, 0]",
+       "ms": "[0, 0]"
+      },
+      {
+       "en": "[1, 2]",
+       "ms": "[1, 2]"
+      },
+      {
+       "en": "[0, 2]",
+       "ms": "[0, 2]"
+      },
+      {
+       "en": "[]",
+       "ms": "[]"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "3 can't pair with itself (check before store). 4 finds 2 at index 1.",
+      "ms": "3 can't pair with itself (check before store). 4 finds 2 at index 1."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Brute force checks every pair: O(n²)",
+     "ms": "Brute force checks every pair: O(n²)"
+    },
+    {
+     "en": "Complement: partner = target − num",
+     "ms": "Complement: partner = target − num"
+    },
+    {
+     "en": "Hash map remembers what you've seen",
+     "ms": "Hash map remembers what you've seen"
+    },
+    {
+     "en": "One pass: O(n) time, O(n) space",
+     "ms": "One pass: O(n) time, O(n) space"
+    },
+    {
+     "en": "Check first, then store",
+     "ms": "Check first, then store"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "info",
+     "title": {
+      "en": "Our example",
+      "ms": "Our example"
+     },
+     "text": {
+      "en": "nums = [4, 9, 2, 15, 7, 11]\ntarget = 9",
+      "ms": "nums = [4, 9, 2, 15, 7, 11]\ntarget = 9"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Why a hash map?",
+      "ms": "Why a hash map?"
+     },
+     "text": {
+      "en": "Lookup and insert are O(1) on average.\nScanning a list is O(n).",
+      "ms": "Lookup and insert are O(1) on average.\nScanning a list is O(n)."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Check before you store",
+      "ms": "Check before you store"
+     },
+     "text": {
+      "en": "Look up the complement first, then insert.\nOtherwise a number can pair with itself.",
+      "ms": "Look up the complement first, then insert.\nOtherwise a number can pair with itself."
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/two-sum",
    "position": 1
   },
@@ -131,6 +221,92 @@
      "code": "def longest_substring_bruteforce(s: str) -> int:\n    \"\"\"Return length of longest substring without repeating characters using O(n^2) check.\"\"\"\n    n = len(s)\n    best = 0\n    for i in range(n):\n        seen = set()\n        for j in range(i, n):\n            if s[j] in seen:\n                break\n            seen.add(s[j])\n            best = max(best, j - i + 1)\n    return best\n\ndef longest_substring_window(s: str) -> int:\n    \"\"\"Return length of longest substring without repeating characters using sliding window.\"\"\"\n    last = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best",
      "output": "",
      "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "What does it return for \"dvdf\"?",
+      "ms": "What does it return for \"dvdf\"?"
+     },
+     "code": "longest_substring_window(\"dvdf\")",
+     "lang": "python",
+     "options": [
+      {
+       "en": "2",
+       "ms": "2"
+      },
+      {
+       "en": "3",
+       "ms": "3"
+      },
+      {
+       "en": "4",
+       "ms": "4"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "\"vdf\": the second d moves L to index 1, then f grows the window to 3.",
+      "ms": "\"vdf\": the second d moves L to index 1, then f grows the window to 3."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Brute force restarts at every index: O(n²)",
+     "ms": "Brute force restarts at every index: O(n²)"
+    },
+    {
+     "en": "Keep one window from L to R with no repeats",
+     "ms": "Keep one window from L to R with no repeats"
+    },
+    {
+     "en": "Store each character's last index",
+     "ms": "Store each character's last index"
+    },
+    {
+     "en": "On a repeat inside the window, jump L past it",
+     "ms": "On a repeat inside the window, jump L past it"
+    },
+    {
+     "en": "Ignore stale indexes left of L",
+     "ms": "Ignore stale indexes left of L"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "info",
+     "title": {
+      "en": "Three examples",
+      "ms": "Three examples"
+     },
+     "text": {
+      "en": "\"abcabcbb\" → 3   (\"abc\")\n\"bbbbb\"    → 1   (\"b\")\n\"pwwkew\"   → 3   (\"wke\")",
+      "ms": "\"abcabcbb\" → 3   (\"abc\")\n\"bbbbb\"    → 1   (\"b\")\n\"pwwkew\"   → 3   (\"wke\")"
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Remember where, not just what",
+      "ms": "Remember where, not just what"
+     },
+     "text": {
+      "en": "last = {char: index of its most recent position}\nOn a repeat: L = last[ch] + 1, in one jump.",
+      "ms": "last = {char: index of its most recent position}\nOn a repeat: L = last[ch] + 1, in one jump."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Two bugs to watch for",
+      "ms": "Two bugs to watch for"
+     },
+     "text": {
+      "en": "left = last[ch]          → \"pwwkew\" returns 4\nno check last[ch] >= left → \"abba\" returns 3",
+      "ms": "left = last[ch]          → \"pwwkew\" returns 4\nno check last[ch] >= left → \"abba\" returns 3"
+     }
     }
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/longest-substring",
@@ -188,9 +364,106 @@
      "exit": 0
     }
    ],
+   "quiz": [
+    {
+     "q": {
+      "en": "search_first([1, 2, 2, 2, 3], 2)?",
+      "ms": "search_first([1, 2, 2, 2, 3], 2)?"
+     },
+     "code": "search_first([1, 2, 2, 2, 3], 2)",
+     "lang": "python",
+     "options": [
+      {
+       "en": "1",
+       "ms": "1"
+      },
+      {
+       "en": "2",
+       "ms": "2"
+      },
+      {
+       "en": "3",
+       "ms": "3"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Index 1: hi keeps moving left onto earlier 2s, and lo reaches it at index 1.",
+      "ms": "Index 1: hi keeps moving left onto earlier 2s, and lo reaches it at index 1."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Halve a sorted range each step: O(log n)",
+     "ms": "Halve a sorted range each step: O(log n)"
+    },
+    {
+     "en": "Closed [lo, hi]: while lo <= hi, mid ± 1",
+     "ms": "Closed [lo, hi]: while lo <= hi, mid ± 1"
+    },
+    {
+     "en": "lo < hi with a closed range skips the last check",
+     "ms": "lo < hi with a closed range skips the last check"
+    },
+    {
+     "en": "hi = mid with lo <= hi can loop forever",
+     "ms": "hi = mid with lo <= hi can loop forever"
+    },
+    {
+     "en": "Use lo + (hi - lo) // 2 for the midpoint",
+     "ms": "Use lo + (hi - lo) // 2 for the midpoint"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "The overflow-safe midpoint",
+      "ms": "The overflow-safe midpoint"
+     },
+     "text": {
+      "en": "mid = lo + (hi - lo) // 2\nIn Java, C and C++, lo + hi can overflow a 32-bit int.",
+      "ms": "mid = lo + (hi - lo) // 2\nIn Java, C and C++, lo + hi can overflow a 32-bit int."
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Five tests that catch these bugs",
+      "ms": "Five tests that catch these bugs"
+     },
+     "text": {
+      "en": "empty list · one element\ntarget first · target last · target missing (too small)",
+      "ms": "empty list · one element\ntarget first · target last · target missing (too small)"
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Match the loop to the interval",
+      "ms": "Match the loop to the interval"
+     },
+     "text": {
+      "en": "Closed [lo, hi]\n   while lo <= hi  ·  hi = mid - 1\nHalf-open [lo, hi)\n   while lo < hi   ·  hi = mid",
+      "ms": "Closed [lo, hi]\n   while lo <= hi  ·  hi = mid - 1\nHalf-open [lo, hi)\n   while lo < hi   ·  hi = mid"
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "In real Python code",
+      "ms": "In real Python code"
+     },
+     "text": {
+      "en": "from bisect import bisect_left\ni = bisect_left(a, target)\nfound = i < len(a) and a[i] == target",
+      "ms": "from bisect import bisect_left\ni = bisect_left(a, target)\nfound = i < len(a) and a[i] == target"
+     }
+    }
+   ],
    "repo": "https://github.com/callstackclub/videos/tree/main/binary-search",
    "position": 3
   }
  ],
- "checked": "2026-11-28T07:49:59Z"
+ "checked": "2026-11-28T17:00:56Z"
 }
