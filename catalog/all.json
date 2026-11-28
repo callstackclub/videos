@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-28T17:43:12Z",
+ "generated": "2026-11-28T17:55:06Z",
  "channel": {
   "handle": "@callstackclub",
   "url": "https://www.youtube.com/@callstackclub",
@@ -114,7 +114,7 @@
     {
      "q": {
       "en": "What does this return?",
-      "ms": "What does this return?"
+      "ms": "Apa yang ini pulangkan?"
      },
      "code": "two_sum([3, 2, 4], 6)",
      "lang": "python",
@@ -139,30 +139,30 @@
      "answer": 1,
      "why": {
       "en": "3 can't pair with itself (check before store). 4 finds 2 at index 1.",
-      "ms": "3 can't pair with itself (check before store). 4 finds 2 at index 1."
+      "ms": "3 tidak boleh berpasangan dengan dirinya sendiri (semak sebelum simpan). 4 menjumpai 2 pada index 1."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Brute force checks every pair: O(n²)",
-     "ms": "Brute force checks every pair: O(n²)"
+     "ms": "Brute force menyemak setiap pasangan: O(n²)"
     },
     {
      "en": "Complement: partner = target − num",
-     "ms": "Complement: partner = target − num"
+     "ms": "Complement: pasangan = target − num"
     },
     {
      "en": "Hash map remembers what you've seen",
-     "ms": "Hash map remembers what you've seen"
+     "ms": "Hash map mengingati apa yang anda sudah lihat"
     },
     {
      "en": "One pass: O(n) time, O(n) space",
-     "ms": "One pass: O(n) time, O(n) space"
+     "ms": "Satu laluan: masa O(n), ruang O(n)"
     },
     {
      "en": "Check first, then store",
-     "ms": "Check first, then store"
+     "ms": "Semak dahulu, kemudian simpan"
     }
    ],
    "tips": [
@@ -170,7 +170,7 @@
      "kind": "info",
      "title": {
       "en": "Our example",
-      "ms": "Our example"
+      "ms": "Contoh kita"
      },
      "text": {
       "en": "nums = [4, 9, 2, 15, 7, 11]\ntarget = 9",
@@ -181,22 +181,22 @@
      "kind": "tip",
      "title": {
       "en": "Why a hash map?",
-      "ms": "Why a hash map?"
+      "ms": "Kenapa hash map?"
      },
      "text": {
       "en": "Lookup and insert are O(1) on average.\nScanning a list is O(n).",
-      "ms": "Lookup and insert are O(1) on average.\nScanning a list is O(n)."
+      "ms": "Lookup dan insert ialah O(1) secara purata.\nMengimbas list ialah O(n)."
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Check before you store",
-      "ms": "Check before you store"
+      "ms": "Semak sebelum menyimpan"
      },
      "text": {
       "en": "Look up the complement first, then insert.\nOtherwise a number can pair with itself.",
-      "ms": "Look up the complement first, then insert.\nOtherwise a number can pair with itself."
+      "ms": "Cari complement dahulu, kemudian insert.\nJika tidak, sesuatu nombor boleh berpasangan dengan dirinya sendiri."
      }
     }
    ],
@@ -266,7 +266,7 @@
     {
      "q": {
       "en": "What does it return for \"dvdf\"?",
-      "ms": "What does it return for \"dvdf\"?"
+      "ms": "Apa yang ia pulangkan untuk \"dvdf\"?"
      },
      "code": "longest_substring_window(\"dvdf\")",
      "lang": "python",
@@ -287,30 +287,30 @@
      "answer": 1,
      "why": {
       "en": "\"vdf\": the second d moves L to index 1, then f grows the window to 3.",
-      "ms": "\"vdf\": the second d moves L to index 1, then f grows the window to 3."
+      "ms": "\"vdf\": d kedua memindahkan L ke index 1, kemudian f membesarkan window kepada 3."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Brute force restarts at every index: O(n²)",
-     "ms": "Brute force restarts at every index: O(n²)"
+     "ms": "Brute force bermula semula pada setiap index: O(n²)"
     },
     {
      "en": "Keep one window from L to R with no repeats",
-     "ms": "Keep one window from L to R with no repeats"
+     "ms": "Kekalkan satu window dari L ke R tanpa ulangan"
     },
     {
      "en": "Store each character's last index",
-     "ms": "Store each character's last index"
+     "ms": "Simpan index terakhir setiap aksara"
     },
     {
      "en": "On a repeat inside the window, jump L past it",
-     "ms": "On a repeat inside the window, jump L past it"
+     "ms": "Apabila ada ulangan dalam window, lompatkan L melepasinya"
     },
     {
      "en": "Ignore stale indexes left of L",
-     "ms": "Ignore stale indexes left of L"
+     "ms": "Abaikan index lapuk di sebelah kiri L"
     }
    ],
    "tips": [
@@ -318,7 +318,7 @@
      "kind": "info",
      "title": {
       "en": "Three examples",
-      "ms": "Three examples"
+      "ms": "3 contoh"
      },
      "text": {
       "en": "\"abcabcbb\" → 3   (\"abc\")\n\"bbbbb\"    → 1   (\"b\")\n\"pwwkew\"   → 3   (\"wke\")",
@@ -329,22 +329,22 @@
      "kind": "tip",
      "title": {
       "en": "Remember where, not just what",
-      "ms": "Remember where, not just what"
+      "ms": "Ingat di mana, bukan sekadar apa"
      },
      "text": {
       "en": "last = {char: index of its most recent position}\nOn a repeat: L = last[ch] + 1, in one jump.",
-      "ms": "last = {char: index of its most recent position}\nOn a repeat: L = last[ch] + 1, in one jump."
+      "ms": "last = {char: index kedudukan terakhirnya}\nApabila berulang: L = last[ch] + 1, dalam satu lompatan."
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Two bugs to watch for",
-      "ms": "Two bugs to watch for"
+      "ms": "2 bug yang perlu diawasi"
      },
      "text": {
       "en": "left = last[ch]          → \"pwwkew\" returns 4\nno check last[ch] >= left → \"abba\" returns 3",
-      "ms": "left = last[ch]          → \"pwwkew\" returns 4\nno check last[ch] >= left → \"abba\" returns 3"
+      "ms": "left = last[ch]          → \"pwwkew\" memulangkan 4\ntiada semakan last[ch] >= left → \"abba\" memulangkan 3"
      }
     }
    ],
@@ -435,30 +435,30 @@
      "answer": 0,
      "why": {
       "en": "Index 1: hi keeps moving left onto earlier 2s, and lo reaches it at index 1.",
-      "ms": "Index 1: hi keeps moving left onto earlier 2s, and lo reaches it at index 1."
+      "ms": "Index 1: hi terus bergerak ke kiri ke atas angka 2 yang lebih awal, dan lo sampai kepadanya pada index 1."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Halve a sorted range each step: O(log n)",
-     "ms": "Halve a sorted range each step: O(log n)"
+     "ms": "Bahagi dua julat tersusun setiap langkah: O(log n)"
     },
     {
      "en": "Closed [lo, hi]: while lo <= hi, mid ± 1",
-     "ms": "Closed [lo, hi]: while lo <= hi, mid ± 1"
+     "ms": "Tertutup [lo, hi]: while lo <= hi, mid ± 1"
     },
     {
      "en": "lo < hi with a closed range skips the last check",
-     "ms": "lo < hi with a closed range skips the last check"
+     "ms": "lo < hi dengan julat tertutup melangkau semakan terakhir"
     },
     {
      "en": "hi = mid with lo <= hi can loop forever",
-     "ms": "hi = mid with lo <= hi can loop forever"
+     "ms": "hi = mid dengan lo <= hi boleh berulang tanpa henti"
     },
     {
      "en": "Use lo + (hi - lo) // 2 for the midpoint",
-     "ms": "Use lo + (hi - lo) // 2 for the midpoint"
+     "ms": "Gunakan lo + (hi - lo) // 2 untuk titik tengah"
     }
    ],
    "tips": [
@@ -466,29 +466,29 @@
      "kind": "tip",
      "title": {
       "en": "The overflow-safe midpoint",
-      "ms": "The overflow-safe midpoint"
+      "ms": "Titik tengah yang selamat daripada overflow"
      },
      "text": {
       "en": "mid = lo + (hi - lo) // 2\nIn Java, C and C++, lo + hi can overflow a 32-bit int.",
-      "ms": "mid = lo + (hi - lo) // 2\nIn Java, C and C++, lo + hi can overflow a 32-bit int."
+      "ms": "mid = lo + (hi - lo) // 2\nDalam Java, C dan C++, lo + hi boleh overflow pada int 32-bit."
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "Five tests that catch these bugs",
-      "ms": "Five tests that catch these bugs"
+      "ms": "5 ujian yang menangkap bug ini"
      },
      "text": {
       "en": "empty list · one element\ntarget first · target last · target missing (too small)",
-      "ms": "empty list · one element\ntarget first · target last · target missing (too small)"
+      "ms": "list kosong · satu elemen\ntarget pertama · target terakhir · target tiada (terlalu kecil)"
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Match the loop to the interval",
-      "ms": "Match the loop to the interval"
+      "ms": "Padankan loop dengan selang"
      },
      "text": {
       "en": "Closed [lo, hi]\n   while lo <= hi  ·  hi = mid - 1\nHalf-open [lo, hi)\n   while lo < hi   ·  hi = mid",
@@ -499,7 +499,7 @@
      "kind": "info",
      "title": {
       "en": "In real Python code",
-      "ms": "In real Python code"
+      "ms": "Dalam kod Python sebenar"
      },
      "text": {
       "en": "from bisect import bisect_left\ni = bisect_left(a, target)\nfound = i < len(a) and a[i] == target",
@@ -573,7 +573,7 @@
     {
      "q": {
       "en": "How many islands are in this grid?",
-      "ms": "How many islands are in this grid?"
+      "ms": "Berapa pulau dalam grid ini?"
      },
      "code": "1 0 1\n0 1 0\n1 0 1",
      "lang": "text",
@@ -594,57 +594,57 @@
      "answer": 2,
      "why": {
       "en": "Five. Diagonal cells don't connect, so every 1 is its own island.",
-      "ms": "Five. Diagonal cells don't connect, so every 1 is its own island."
+      "ms": "5. Sel pepenjuru tidak bersambung, jadi setiap 1 ialah pulau tersendiri."
      }
     },
     {
      "q": {
       "en": "You have the BFS flood fill. What turns it into DFS?",
-      "ms": "You have the BFS flood fill. What turns it into DFS?"
+      "ms": "Anda ada flood fill BFS. Apa yang menukarnya menjadi DFS?"
      },
      "code": "",
      "lang": "python",
      "options": [
       {
        "en": "Check diagonal neighbours too",
-       "ms": "Check diagonal neighbours too"
+       "ms": "Semak jiran pepenjuru juga"
       },
       {
        "en": "Use pop() instead of popleft()",
-       "ms": "Use pop() instead of popleft()"
+       "ms": "Guna pop() dan bukannya popleft()"
       },
       {
        "en": "Mark cells when they leave",
-       "ms": "Mark cells when they leave"
+       "ms": "Tandakan sel apabila ia keluar"
       }
      ],
      "answer": 1,
      "why": {
       "en": "Taking the newest cell (pop) instead of the oldest (popleft) makes the search dive deep.",
-      "ms": "Taking the newest cell (pop) instead of the oldest (popleft) makes the search dive deep."
+      "ms": "Mengambil sel terbaharu (pop) dan bukannya yang paling lama (popleft) membuat carian menyelam jauh ke dalam."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Scan; new unseen land = new island",
-     "ms": "Scan; new unseen land = new island"
+     "ms": "Imbas; daratan baharu yang belum dilihat = pulau baharu"
     },
     {
      "en": "Flood fill marks the whole island",
-     "ms": "Flood fill marks the whole island"
+     "ms": "Flood fill menandakan seluruh pulau"
     },
     {
      "en": "BFS: queue, nearest cells first",
-     "ms": "BFS: queue, nearest cells first"
+     "ms": "BFS: queue, sel terdekat dahulu"
     },
     {
      "en": "DFS: stack, dives deep, backtracks",
-     "ms": "DFS: stack, dives deep, backtracks"
+     "ms": "DFS: stack, menyelam jauh, berpatah balik"
     },
     {
      "en": "Mark cells when they're added",
-     "ms": "Mark cells when they're added"
+     "ms": "Tandakan sel apabila ia ditambah"
     }
    ],
    "tips": [
@@ -652,22 +652,22 @@
      "kind": "pitfall",
      "title": {
       "en": "Mark cells when they join the queue",
-      "ms": "Mark cells when they join the queue"
+      "ms": "Tandakan sel apabila ia masuk ke queue"
      },
      "text": {
       "en": "If you only mark a cell when it leaves the queue, the same cell can be queued more than once.",
-      "ms": "If you only mark a cell when it leaves the queue, the same cell can be queued more than once."
+      "ms": "Jika anda hanya menandakan sel apabila ia keluar dari queue, sel yang sama boleh masuk queue lebih daripada sekali."
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Recursion can crash on big islands",
-      "ms": "Recursion can crash on big islands"
+      "ms": "Recursion boleh crash pada pulau yang besar"
      },
      "text": {
       "en": "Python allows about 1,000 nested calls by default. A 100 × 100 all-land grid raises RecursionError.",
-      "ms": "Python allows about 1,000 nested calls by default. A 100 × 100 all-land grid raises RecursionError."
+      "ms": "Secara lalai Python membenarkan kira-kira 1,000 panggilan bersarang. Grid 100 × 100 yang semuanya daratan menyebabkan RecursionError."
      }
     }
    ],
@@ -730,7 +730,7 @@
     {
      "q": {
       "en": "Which handshake message contains the server's proof that it owns the private key?",
-      "ms": "Which handshake message contains the server's proof that it owns the private key?"
+      "ms": "Mesej handshake mana yang mengandungi bukti server bahawa ia memiliki private key?"
      },
      "code": "",
      "lang": "python",
@@ -755,61 +755,61 @@
      "answer": 2,
      "why": {
       "en": "The CertificateVerify message carries a signature over the handshake so far, proving possession of the private key.",
-      "ms": "The CertificateVerify message carries a signature over the handshake so far, proving possession of the private key."
+      "ms": "Mesej CertificateVerify membawa tandatangan ke atas handshake setakat itu, membuktikan pemilikan private key."
      }
     },
     {
      "q": {
       "en": "If an attacker steals the server’s private key tomorrow, can they decrypt a TLS 1.3 session recorded today?",
-      "ms": "If an attacker steals the server’s private key tomorrow, can they decrypt a TLS 1.3 session recorded today?"
+      "ms": "Jika penyerang mencuri private key server esok, bolehkah mereka menyahsulit sesi TLS 1.3 yang dirakam hari ini?"
      },
      "code": "",
      "lang": "python",
      "options": [
       {
        "en": "Yes, because the key was used",
-       "ms": "Yes, because the key was used"
+       "ms": "Ya, kerana kunci itu telah digunakan"
       },
       {
        "en": "No, because the session used an ephemeral key",
-       "ms": "No, because the session used an ephemeral key"
+       "ms": "Tidak, kerana sesi itu menggunakan kunci ephemeral"
       },
       {
        "en": "Only if they also have the client’s private key",
-       "ms": "Only if they also have the client’s private key"
+       "ms": "Hanya jika mereka juga ada private key klien"
       },
       {
        "en": "They can decrypt only the handshake",
-       "ms": "They can decrypt only the handshake"
+       "ms": "Mereka hanya boleh menyahsulit handshake"
       }
      ],
      "answer": 1,
      "why": {
       "en": "TLS 1.3 uses ephemeral Diffie‑Hellman, so the long‑term private key only signs the handshake. Traffic keys come from the one‑time DH secret, which the attacker never learns, providing forward secrecy.",
-      "ms": "TLS 1.3 uses ephemeral Diffie‑Hellman, so the long‑term private key only signs the handshake. Traffic keys come from the one‑time DH secret, which the attacker never learns, providing forward secrecy."
+      "ms": "TLS 1.3 menggunakan Diffie-Hellman ephemeral, jadi private key jangka panjang hanya menandatangani handshake. Kunci trafik datang daripada rahsia DH sekali guna, yang tidak pernah diketahui penyerang, dan ini memberikan forward secrecy."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Shared secret from DH",
-     "ms": "Shared secret from DH"
+     "ms": "Rahsia kongsi daripada DH"
     },
     {
      "en": "HKDF derives keys",
-     "ms": "HKDF derives keys"
+     "ms": "HKDF menerbitkan kunci"
     },
     {
      "en": "AEAD provides confidentiality and integrity",
-     "ms": "AEAD provides confidentiality and integrity"
+     "ms": "AEAD memberikan kerahsiaan dan integriti"
     },
     {
      "en": "Only handshake uses asymmetric crypto",
-     "ms": "Only handshake uses asymmetric crypto"
+     "ms": "Hanya handshake menggunakan kripto asimetri"
     },
     {
      "en": "Keys discarded for forward secrecy",
-     "ms": "Keys discarded for forward secrecy"
+     "ms": "Kunci dibuang demi forward secrecy"
     }
    ],
    "tips": [
@@ -817,66 +817,66 @@
      "kind": "pitfall",
      "title": {
       "en": "The padlock myth",
-      "ms": "The padlock myth"
+      "ms": "Mitos ikon mangga"
      },
      "text": {
       "en": "A valid certificate only means the connection is encrypted and the domain matches; it says nothing about the site’s content or intent.",
-      "ms": "A valid certificate only means the connection is encrypted and the domain matches; it says nothing about the site’s content or intent."
+      "ms": "Sijil yang sah hanya bermaksud sambungan disulitkan dan domain sepadan; ia tidak memberitahu apa-apa tentang isi atau niat laman itu."
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "Why SAN matters",
-      "ms": "Why SAN matters"
+      "ms": "Kenapa SAN penting"
      },
      "text": {
       "en": "Browsers don’t look at the common name any more; they compare the hostname you typed against the SAN list. If the name you typed isn’t in that list, the browser throws a warning even if the certificate is otherwise valid. That’s why Let’s Encrypt includes every sub‑domain you request in the SAN, and why a single certificate can cover both example.com and www.example.com.",
-      "ms": "Browsers don’t look at the common name any more; they compare the hostname you typed against the SAN list. If the name you typed isn’t in that list, the browser throws a warning even if the certificate is otherwise valid. That’s why Let’s Encrypt includes every sub‑domain you request in the SAN, and why a single certificate can cover both example.com and www.example.com."
+      "ms": "Pelayar tidak lagi melihat common name; ia membandingkan hostname yang anda taip dengan senarai SAN. Jika nama yang anda taip tiada dalam senarai itu, pelayar memaparkan amaran walaupun sijil itu sah dari segi lain. Sebab itulah Let’s Encrypt memasukkan setiap sub-domain yang anda minta ke dalam SAN, dan sebab satu sijil boleh meliputi example.com dan www.example.com."
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Self‑signed pitfalls",
-      "ms": "Self‑signed pitfalls"
+      "ms": "Perangkap sijil self-signed"
      },
      "text": {
       "en": "If you generate a self‑signed certificate, the browser sees a leaf signed by itself, not by any trusted root. It will display a full‑page warning instead of the padlock, because the chain cannot be verified against the built‑in trust store. That’s why internal services often add their own private root to every client.",
-      "ms": "If you generate a self‑signed certificate, the browser sees a leaf signed by itself, not by any trusted root. It will display a full‑page warning instead of the padlock, because the chain cannot be verified against the built‑in trust store. That’s why internal services often add their own private root to every client."
+      "ms": "Jika anda menjana sijil self-signed, pelayar melihat leaf yang ditandatangani oleh dirinya sendiri, bukan oleh mana-mana root yang dipercayai. Ia memaparkan amaran satu halaman penuh dan bukannya ikon mangga, kerana rantaian itu tidak dapat disahkan dengan trust store terbina dalam. Sebab itulah servis dalaman selalunya menambah root peribadi mereka sendiri pada setiap klien."
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "One‑Round‑Trip Fact",
-      "ms": "One‑Round‑Trip Fact"
+      "ms": "Fakta satu round trip"
      },
      "text": {
       "en": "TLS 1.3 handshake completes in one RTT.",
-      "ms": "TLS 1.3 handshake completes in one RTT."
+      "ms": "Handshake TLS 1.3 selesai dalam satu RTT."
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "Ephemeral keys only",
-      "ms": "Ephemeral keys only"
+      "ms": "Hanya kunci ephemeral"
      },
      "text": {
       "en": "The mixture is the key_share. It comes from a fresh secret each connection; the certificate key only signs.",
-      "ms": "The mixture is the key_share. It comes from a fresh secret each connection; the certificate key only signs."
+      "ms": "Campuran itu ialah key_share. Ia datang daripada rahsia baharu bagi setiap sambungan; kunci sijil hanya menandatangani."
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "AEAD ciphers protect data",
-      "ms": "AEAD ciphers protect data"
+      "ms": "Cipher AEAD melindungi data"
      },
      "text": {
       "en": "AES-128-GCM, AES-256-GCM or ChaCha20-Poly1305: encryption and integrity in one step.",
-      "ms": "AES-128-GCM, AES-256-GCM or ChaCha20-Poly1305: encryption and integrity in one step."
+      "ms": "AES-128-GCM, AES-256-GCM atau ChaCha20-Poly1305: penyulitan dan integriti dalam satu langkah."
      }
     }
    ],
@@ -931,7 +931,7 @@
     {
      "q": {
       "en": "Which header tells the server which hostname the client wants when multiple sites share an IP address?",
-      "ms": "Which header tells the server which hostname the client wants when multiple sites share an IP address?"
+      "ms": "Header mana yang memberitahu server hostname yang klien mahu apabila beberapa laman berkongsi satu alamat IP?"
      },
      "code": "",
      "lang": "python",
@@ -956,26 +956,26 @@
      "answer": 2,
      "why": {
       "en": "The Host header is mandatory in HTTP/1.1 and lets virtual hosting work, because the server can route the request to the right site based on that value.",
-      "ms": "The Host header is mandatory in HTTP/1.1 and lets virtual hosting work, because the server can route the request to the right site based on that value."
+      "ms": "Header Host wajib dalam HTTP/1.1 dan membolehkan virtual hosting berfungsi, kerana server boleh menghala request ke laman yang betul berdasarkan nilai itu."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Browser decides: URL or search, HTTPS first",
-     "ms": "Browser decides: URL or search, HTTPS first"
+     "ms": "Pelayar memutuskan: URL atau carian, HTTPS dahulu"
     },
     {
      "en": "DNS: caches, then root, TLD, authoritative",
-     "ms": "DNS: caches, then root, TLD, authoritative"
+     "ms": "DNS: cache, kemudian root, TLD, authoritative"
     },
     {
      "en": "TCP + TLS 1.3, or one QUIC round trip",
-     "ms": "TCP + TLS 1.3, or one QUIC round trip"
+     "ms": "TCP + TLS 1.3, atau satu round trip QUIC"
     },
     {
      "en": "Request often answered by a CDN edge",
-     "ms": "Request often answered by a CDN edge"
+     "ms": "Request selalunya dijawab oleh edge CDN"
     },
     {
      "en": "HTML → DOM + CSSOM → layout → paint",
@@ -987,66 +987,66 @@
      "kind": "pitfall",
      "title": {
       "en": "Not everything is a URL",
-      "ms": "Not everything is a URL"
+      "ms": "Bukan semuanya URL"
      },
      "text": {
       "en": "A single word with no dot, like \"printer\", usually becomes a search.\nType \"printer/\" or the full \"http://printer\" to visit it.",
-      "ms": "A single word with no dot, like \"printer\", usually becomes a search.\nType \"printer/\" or the full \"http://printer\" to visit it."
+      "ms": "Satu perkataan tanpa titik, seperti \"printer\", biasanya menjadi carian.\nTaip \"printer/\" atau \"http://printer\" penuh untuk melawatnya."
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "DoH and DoT",
-      "ms": "DoH and DoT"
+      "ms": "DoH dan DoT"
      },
      "text": {
       "en": "Traditional DNS is clear text over UDP port 53. DoH wraps queries in HTTPS (port 443) and DoT uses TLS on port 853, protecting the lookup between you and the resolver.",
-      "ms": "Traditional DNS is clear text over UDP port 53. DoH wraps queries in HTTPS (port 443) and DoT uses TLS on port 853, protecting the lookup between you and the resolver."
+      "ms": "DNS tradisional ialah teks biasa melalui UDP port 53. DoH membungkus query dalam HTTPS (port 443) dan DoT menggunakan TLS pada port 853, melindungi lookup antara anda dan resolver."
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "Why DNS is fast",
-      "ms": "Why DNS is fast"
+      "ms": "Kenapa DNS pantas"
      },
      "text": {
       "en": "Every DNS answer carries a TTL.\nUntil it expires, the answer can come from a cache.",
-      "ms": "Every DNS answer carries a TTL.\nUntil it expires, the answer can come from a cache."
+      "ms": "Setiap jawapan DNS membawa TTL.\nSehingga ia tamat, jawapan boleh datang daripada cache."
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "What about HTTP/3?",
-      "ms": "What about HTTP/3?"
+      "ms": "Bagaimana dengan HTTP/3?"
      },
      "text": {
       "en": "HTTP/3 runs over QUIC on UDP.\nTransport + TLS 1.3 handshake = one round trip.",
-      "ms": "HTTP/3 runs over QUIC on UDP.\nTransport + TLS 1.3 handshake = one round trip."
+      "ms": "HTTP/3 berjalan di atas QUIC melalui UDP.\nHandshake transport + TLS 1.3 = satu round trip."
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "Why keep-alive matters",
-      "ms": "Why keep-alive matters"
+      "ms": "Kenapa keep-alive penting"
      },
      "text": {
       "en": "Reusing a connection skips the TCP and TLS handshakes on later requests, so the browser can send the next GET right away.",
-      "ms": "Reusing a connection skips the TCP and TLS handshakes on later requests, so the browser can send the next GET right away."
+      "ms": "Menggunakan semula sambungan melangkau handshake TCP dan TLS untuk request seterusnya, jadi pelayar boleh terus menghantar GET berikutnya."
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Scripts can stall rendering",
-      "ms": "Scripts can stall rendering"
+      "ms": "Script boleh menyekat paparan"
      },
      "text": {
       "en": "<script> without async or defer pauses HTML parsing.\ndefer: runs in order after parsing. async: runs when downloaded.",
-      "ms": "<script> without async or defer pauses HTML parsing.\ndefer: runs in order after parsing. async: runs when downloaded."
+      "ms": "<script> tanpa async atau defer menghentikan seketika parsing HTML.\ndefer: berjalan mengikut urutan selepas parsing. async: berjalan sebaik dimuat turun."
      }
     }
    ],
@@ -1106,14 +1106,14 @@
     {
      "q": {
       "en": "A new comment is missing right after posting, then appears a moment later. Likely cause?",
-      "ms": "A new comment is missing right after posting, then appears a moment later. Likely cause?"
+      "ms": "Komen baharu tiada sejurus selepas dihantar, kemudian muncul sebentar kemudian. Punca yang paling mungkin?"
      },
      "code": "",
      "lang": "python",
      "options": [
       {
        "en": "The load balancer",
-       "ms": "The load balancer"
+       "ms": "Load balancer"
       },
       {
        "en": "Replication lag",
@@ -1127,30 +1127,30 @@
      "answer": 1,
      "why": {
       "en": "The write went to the primary, but the reload read from a replica that hadn't caught up.",
-      "ms": "The write went to the primary, but the reload read from a replica that hadn't caught up."
+      "ms": "Penulisan pergi ke primary, tetapi muat semula membaca dari replica yang belum sempat menyamai."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Split the web app and the database",
-     "ms": "Split the web app and the database"
+     "ms": "Asingkan web app dan database"
     },
     {
      "en": "Stateless servers behind a load balancer",
-     "ms": "Stateless servers behind a load balancer"
+     "ms": "Server stateless di belakang load balancer"
     },
     {
      "en": "Cache hot reads, CDN for static files",
-     "ms": "Cache hot reads, CDN for static files"
+     "ms": "Cache untuk bacaan kerap, CDN untuk fail statik"
     },
     {
      "en": "Replicas for reads, queues for slow work",
-     "ms": "Replicas for reads, queues for slow work"
+     "ms": "Replica untuk bacaan, queue untuk kerja yang perlahan"
     },
     {
      "en": "Shard last; measure first",
-     "ms": "Shard last; measure first"
+     "ms": "Shard paling akhir; ukur dahulu"
     }
    ],
    "tips": [
@@ -1158,33 +1158,33 @@
      "kind": "tip",
      "title": {
       "en": "Scale up first, but plan to scale out",
-      "ms": "Scale up first, but plan to scale out"
+      "ms": "Scale up dahulu, tetapi rancang untuk scale out"
      },
      "text": {
       "en": "Scaling up needs no code changes. Scaling out goes past one machine's ceiling, and works best with stateless servers.",
-      "ms": "Scaling up needs no code changes. Scaling out goes past one machine's ceiling, and works best with stateless servers."
+      "ms": "Scaling up tidak memerlukan perubahan kod. Scaling out melepasi had satu mesin, dan paling sesuai dengan server stateless."
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Don't make the load balancer the new weak spot",
-      "ms": "Don't make the load balancer the new weak spot"
+      "ms": "Jangan jadikan load balancer titik lemah yang baharu"
      },
      "text": {
       "en": "One load balancer is one more single point of failure. Run it as a redundant pair or use a managed one.",
-      "ms": "One load balancer is one more single point of failure. Run it as a redundant pair or use a managed one."
+      "ms": "Satu load balancer ialah satu lagi single point of failure. Jalankannya sebagai pasangan redundan atau guna yang diurus oleh pembekal."
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "The hard part: stale data",
-      "ms": "The hard part: stale data"
+      "ms": "Bahagian yang sukar: data lapuk"
      },
      "text": {
       "en": "A cache can serve old values. Give entries an expiry time and delete or update them when the data changes.",
-      "ms": "A cache can serve old values. Give entries an expiry time and delete or update them when the data changes."
+      "ms": "Cache boleh memberi nilai lama. Beri setiap entri masa tamat, dan padam atau kemas kini apabila data berubah."
      }
     },
     {
@@ -1195,7 +1195,7 @@
      },
      "text": {
       "en": "Replicas usually copy changes asynchronously, so they can be slightly behind the primary.",
-      "ms": "Replicas usually copy changes asynchronously, so they can be slightly behind the primary."
+      "ms": "Replica biasanya menyalin perubahan secara asynchronous, jadi ia boleh ketinggalan sedikit berbanding primary."
      }
     }
    ],
@@ -1340,7 +1340,7 @@
     {
      "q": {
       "en": "You are in /home/mia/demo/island/hut. Where does cd .. take you?",
-      "ms": "You are in /home/mia/demo/island/hut. Where does cd .. take you?"
+      "ms": "Anda berada di /home/mia/demo/island/hut. Ke mana cd .. membawa anda?"
      },
      "code": "",
      "lang": "bash",
@@ -1361,57 +1361,57 @@
      "answer": 1,
      "why": {
       "en": "Two dots mean the parent folder.",
-      "ms": "Two dots mean the parent folder."
+      "ms": "Dua titik bermaksud folder induk."
      }
     },
     {
      "q": {
       "en": "How many files does this make?",
-      "ms": "How many files does this make?"
+      "ms": "Berapa fail yang ini hasilkan?"
      },
      "code": "touch Map map",
      "lang": "bash",
      "options": [
       {
        "en": "One",
-       "ms": "One"
+       "ms": "Satu"
       },
       {
        "en": "Two",
-       "ms": "Two"
+       "ms": "Dua"
       },
       {
        "en": "It is an error",
-       "ms": "It is an error"
+       "ms": "Ia satu error"
       }
      ],
      "answer": 1,
      "why": {
       "en": "Linux treats Map and map as different names.",
-      "ms": "Linux treats Map and map as different names."
+      "ms": "Linux menganggap Map dan map sebagai nama yang berbeza."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "ls, pwd and cd: look, locate, walk",
-     "ms": "ls, pwd and cd: look, locate, walk"
+     "ms": "ls, pwd dan cd: lihat, cari kedudukan, berjalan"
     },
     {
      "en": "Leading slash: absolute; ~ is home; others: relative",
-     "ms": "Leading slash: absolute; ~ is home; others: relative"
+     "ms": "Slash di depan: absolute; ~ ialah home; yang lain: relative"
     },
     {
      "en": "mkdir -p, touch, cp -r and mv build and arrange",
-     "ms": "mkdir -p, touch, cp -r and mv build and arrange"
+     "ms": "mkdir -p, touch, cp -r dan mv membina dan menyusun"
     },
     {
      "en": "Capitals matter, and a first dot hides a name",
-     "ms": "Capitals matter, and a first dot hides a name"
+     "ms": "Huruf besar diambil kira, dan titik di depan menyembunyikan nama"
     },
     {
      "en": "Look with ls before rm or rm -r",
-     "ms": "Look with ls before rm or rm -r"
+     "ms": "Lihat dengan ls sebelum rm atau rm -r"
     }
    ],
    "tips": [
@@ -1419,44 +1419,44 @@
      "kind": "tip",
      "title": {
       "en": "Lost? Two questions",
-      "ms": "Lost? Two questions"
+      "ms": "Sesat? 2 soalan"
      },
      "text": {
       "en": "pwd: where am I? Then: does my path start with a slash?",
-      "ms": "pwd: where am I? Then: does my path start with a slash?"
+      "ms": "pwd: di mana saya? Kemudian: adakah path saya bermula dengan slash?"
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "Make it ask",
-      "ms": "Make it ask"
+      "ms": "Suruh ia bertanya"
      },
      "text": {
       "en": "mv -i and cp -i ask before replacing a file",
-      "ms": "mv -i and cp -i ask before replacing a file"
+      "ms": "mv -i dan cp -i bertanya sebelum menggantikan fail"
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "The two extra dots",
-      "ms": "The two extra dots"
+      "ms": "Dua titik tambahan"
      },
      "text": {
       "en": ". is this folder, .. is its parent; every folder lists both",
-      "ms": ". is this folder, .. is its parent; every folder lists both"
+      "ms": ". ialah folder ini, .. ialah induknya; setiap folder menyenaraikan kedua-duanya"
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "rm has no bin",
-      "ms": "rm has no bin"
+      "ms": "rm tiada tong sampah"
      },
      "text": {
       "en": "Removed means removed; nothing lands in a recycle bin",
-      "ms": "Removed means removed; nothing lands in a recycle bin"
+      "ms": "Dibuang bermaksud dibuang; tiada apa yang masuk ke tong kitar semula"
      }
     }
    ],
@@ -1613,34 +1613,34 @@
     {
      "q": {
       "en": "The log has three bun sales, but grep bun found two. Why?",
-      "ms": "The log has three bun sales, but grep bun found two. Why?"
+      "ms": "Log itu ada 3 jualan bun, tetapi grep bun menjumpai 2. Kenapa?"
      },
      "code": "printf '%s\\n' mon,bun,3 mon,pie,12 mon,tea,2 > till.log\nprintf '%s\\n' tue,Bun,3 tue,cake,20 >> till.log\nprintf '%s\\n' wed,bun,3 wed,tea,2 wed,tea,2 >> till.log",
      "lang": "bash",
      "options": [
       {
        "en": "grep stops after two",
-       "ms": "grep stops after two"
+       "ms": "grep berhenti selepas 2"
       },
       {
        "en": "One line says Bun",
-       "ms": "One line says Bun"
+       "ms": "Satu baris menulis Bun"
       },
       {
        "en": "The commas got in the way",
-       "ms": "The commas got in the way"
+       "ms": "Koma itu mengganggu"
       }
      ],
      "answer": 1,
      "why": {
       "en": "grep is case sensitive unless you add -i.",
-      "ms": "grep is case sensitive unless you add -i."
+      "ms": "grep membezakan huruf besar dan kecil melainkan anda tambah -i."
      }
     },
     {
      "q": {
       "en": "sort is given 3, 12, 2 and 20. Which comes out first?",
-      "ms": "sort is given 3, 12, 2 and 20. Which comes out first?"
+      "ms": "sort diberi 3, 12, 2 dan 20. Yang mana keluar dahulu?"
      },
      "code": "printf '%s\\n' 3 12 2 20 > prices.txt\nsort prices.txt",
      "lang": "bash",
@@ -1661,30 +1661,30 @@
      "answer": 2,
      "why": {
       "en": "Plain sort compares text, so 1 comes before 2 and 3.",
-      "ms": "Plain sort compares text, so 1 comes before 2 and 3."
+      "ms": "sort biasa membandingkan teks, jadi 1 datang sebelum 2 dan 3."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "cat, head -n, tail -n and wc -l show a file",
-     "ms": "cat, head -n, tail -n and wc -l show a file"
+     "ms": "cat, head -n, tail -n dan wc -l menunjukkan fail"
     },
     {
      "en": "grep finds lines: -n numbers, -i any case, -c counts",
-     "ms": "grep finds lines: -n numbers, -i any case, -c counts"
+     "ms": "grep mencari baris: -n nombor baris, -i sebarang huruf, -c bilangan"
     },
     {
      "en": "cut -d -f picks a column; sort -n orders numbers",
-     "ms": "cut -d -f picks a column; sort -n orders numbers"
+     "ms": "cut -d -f memilih column; sort -n menyusun nombor"
     },
     {
      "en": "sort before uniq -c",
-     "ms": "sort before uniq -c"
+     "ms": "sort sebelum uniq -c"
     },
     {
      "en": "> replaces, >> adds, < reads, | connects",
-     "ms": "> replaces, >> adds, < reads, | connects"
+     "ms": "> menggantikan, >> menambah, < membaca, | menyambungkan"
     }
    ],
    "tips": [
@@ -1692,33 +1692,33 @@
      "kind": "tip",
      "title": {
       "en": "Peek before you print",
-      "ms": "Peek before you print"
+      "ms": "Intai sebelum mencetak"
      },
      "text": {
       "en": "head first; cat only when you know the file is short",
-      "ms": "head first; cat only when you know the file is short"
+      "ms": "head dahulu; cat hanya apabila anda tahu fail itu pendek"
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "grep looks inside words",
-      "ms": "grep looks inside words"
+      "ms": "grep mencari di dalam perkataan"
      },
      "text": {
       "en": "grep 2 till.log also finds 12 and 20",
-      "ms": "grep 2 till.log also finds 12 and 20"
+      "ms": "grep 2 till.log juga menjumpai 12 dan 20"
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "Build a chain one link at a time",
-      "ms": "Build a chain one link at a time"
+      "ms": "Bina rantaian satu sambungan pada satu masa"
      },
      "text": {
       "en": "Run the first command, look, then add the next bar",
-      "ms": "Run the first command, look, then add the next bar"
+      "ms": "Jalankan command pertama, lihat, kemudian tambah bar seterusnya"
      }
     }
    ],
@@ -1896,34 +1896,34 @@
     {
      "q": {
       "en": "What does bash do with this line?",
-      "ms": "What does bash do with this line?"
+      "ms": "Apa yang bash buat dengan baris ini?"
      },
      "code": "to = backup",
      "lang": "bash",
      "options": [
       {
        "en": "Stores backup in to",
-       "ms": "Stores backup in to"
+       "ms": "Menyimpan backup dalam to"
       },
       {
        "en": "Runs a command called to",
-       "ms": "Runs a command called to"
+       "ms": "Menjalankan command bernama to"
       },
       {
        "en": "Compares the two words",
-       "ms": "Compares the two words"
+       "ms": "Membandingkan 2 perkataan itu"
       }
      ],
      "answer": 1,
      "why": {
       "en": "Spaces make three words, and the first is the command.",
-      "ms": "Spaces make three words, and the first is the command."
+      "ms": "Ruang menjadikannya 3 perkataan, dan yang pertama ialah command."
      }
     },
     {
      "q": {
       "en": "plans.txt exists. What is printed at the end?",
-      "ms": "plans.txt exists. What is printed at the end?"
+      "ms": "plans.txt wujud. Apa yang dicetak di hujungnya?"
      },
      "code": "touch plans.txt\nif [-f plans.txt]; then\n  echo \"found\"\nelse\n  echo \"not found\"\nfi",
      "lang": "bash",
@@ -1938,36 +1938,36 @@
       },
       {
        "en": "Nothing",
-       "ms": "Nothing"
+       "ms": "Tiada apa-apa"
       }
      ],
      "answer": 1,
      "why": {
       "en": "[-f is not a command, so the test fails.",
-      "ms": "[-f is not a command, so the test fails."
+      "ms": "[-f bukan command, jadi test itu gagal."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "A shebang and chmod +x make a script a command",
-     "ms": "A shebang and chmod +x make a script a command"
+     "ms": "Shebang dan chmod +x menjadikan script sebuah command"
     },
     {
      "en": "bash looks for bare names in PATH",
-     "ms": "bash looks for bare names in PATH"
+     "ms": "bash mencari nama sahaja dalam PATH"
     },
     {
      "en": "name=value, then \"$name\" in double quotes",
-     "ms": "name=value, then \"$name\" in double quotes"
+     "ms": "name=value, kemudian \"$name\" dalam tanda petik berganda"
     },
     {
      "en": "$1, $2 and \"$@\" are the arguments",
-     "ms": "$1, $2 and \"$@\" are the arguments"
+     "ms": "$1, $2 dan \"$@\" ialah argument"
     },
     {
      "en": "if acts on an exit status: [ ... ] or cp itself",
-     "ms": "if acts on an exit status: [ ... ] or cp itself"
+     "ms": "if bertindak berdasarkan exit status: [ ... ] atau cp itu sendiri"
     }
    ],
    "tips": [
@@ -1975,11 +1975,11 @@
      "kind": "tip",
      "title": {
       "en": "Ask bash to proofread",
-      "ms": "Ask bash to proofread"
+      "ms": "Minta bash menyemak"
      },
      "text": {
       "en": "bash -n script.sh checks the grammar without running it",
-      "ms": "bash -n script.sh checks the grammar without running it"
+      "ms": "bash -n script.sh menyemak tatabahasa tanpa menjalankannya"
      }
     }
    ],
@@ -2227,14 +2227,14 @@
     {
      "q": {
       "en": "What does this line print?",
-      "ms": "What does this line print?"
+      "ms": "Apa yang baris ini cetak?"
      },
      "code": "true && false || echo \"surprise\"",
      "lang": "bash",
      "options": [
       {
        "en": "Nothing",
-       "ms": "Nothing"
+       "ms": "Tiada apa-apa"
       },
       {
        "en": "surprise",
@@ -2242,63 +2242,63 @@
       },
       {
        "en": "An error",
-       "ms": "An error"
+       "ms": "Error"
       }
      ],
      "answer": 1,
      "why": {
       "en": "|| looks at the last status, and that was false's.",
-      "ms": "|| looks at the last status, and that was false's."
+      "ms": "|| melihat status terakhir, dan itu status milik false."
      }
     },
     {
      "q": {
       "en": "So quotes everywhere? What does ls \"*.txt\" do here?",
-      "ms": "So quotes everywhere? What does ls \"*.txt\" do here?"
+      "ms": "Jadi tanda petik di mana-mana? Apa yang ls \"*.txt\" buat di sini?"
      },
      "code": "touch a.txt b.txt\nls \"*.txt\"",
      "lang": "bash",
      "options": [
       {
        "en": "Lists a.txt and b.txt",
-       "ms": "Lists a.txt and b.txt"
+       "ms": "Menyenaraikan a.txt dan b.txt"
       },
       {
        "en": "Cannot find *.txt",
-       "ms": "Cannot find *.txt"
+       "ms": "Tidak menjumpai *.txt"
       },
       {
        "en": "Lists every file",
-       "ms": "Lists every file"
+       "ms": "Menyenaraikan setiap fail"
       }
      ],
      "answer": 1,
      "why": {
       "en": "Inside quotes a star is just a star.",
-      "ms": "Inside quotes a star is just a star."
+      "ms": "Di dalam tanda petik, bintang hanyalah bintang."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "* and ? match files; { } makes names",
-     "ms": "* and ? match files; { } makes names"
+     "ms": "* dan ? memadankan fail; { } membuat nama"
     },
     {
      "en": "$( ), && and || connect commands",
-     "ms": "$( ), && and || connect commands"
+     "ms": "$( ), && dan || menyambungkan command"
     },
     {
      "en": "2>&1 catches errors; loops repeat, after a rehearsal",
-     "ms": "2>&1 catches errors; loops repeat, after a rehearsal"
+     "ms": "2>&1 menangkap error; loop berulang, selepas latihan"
     },
     {
      "en": "find walks, xargs feeds names",
-     "ms": "find walks, xargs feeds names"
+     "ms": "find menjelajah, xargs menyuap nama"
     },
     {
      "en": "Tab, Ctrl+C, Ctrl+R, and quotes around \"$variables\"",
-     "ms": "Tab, Ctrl+C, Ctrl+R, and quotes around \"$variables\""
+     "ms": "Tab, Ctrl+C, Ctrl+R, dan tanda petik di sekeliling \"$variables\""
     }
    ],
    "tips": [
@@ -2306,33 +2306,33 @@
      "kind": "tip",
      "title": {
       "en": "8. When not to: big answers",
-      "ms": "8. When not to: big answers"
+      "ms": "8. Bila tidak patut: jawapan besar"
      },
      "text": {
       "en": "Big results, or file lists: use a pipe or a wildcard instead",
-      "ms": "Big results, or file lists: use a pipe or a wildcard instead"
+      "ms": "Hasil yang besar, atau senarai fail: guna pipe atau wildcard"
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "4. When not to: one folder",
-      "ms": "4. When not to: one folder"
+      "ms": "4. Bila tidak patut: satu folder"
      },
      "text": {
       "en": "One known folder: ls is enough. And quote find's pattern",
-      "ms": "One known folder: ls is enough. And quote find's pattern"
+      "ms": "Satu folder yang diketahui: ls sudah cukup. Dan letak pattern find dalam tanda petik"
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "3. When not to: strange names",
-      "ms": "3. When not to: strange names"
+      "ms": "3. Bila tidak patut: nama yang pelik"
      },
      "text": {
       "en": "Use -print0 and -0 for names you don't control",
-      "ms": "Use -print0 and -0 for names you don't control"
+      "ms": "Guna -print0 dan -0 untuk nama yang anda tidak kawal"
      }
     }
    ],
@@ -2482,7 +2482,7 @@
     {
      "q": {
       "en": "Round 2: what does this print?",
-      "ms": "Round 2: what does this print?"
+      "ms": "Pusingan 2: apa yang ini cetak?"
      },
      "code": "score = 8\nbest = score\nscore = 10\nprint(best, score)",
      "lang": "python",
@@ -2503,40 +2503,40 @@
      "answer": 1,
      "why": {
       "en": "best still points at 8; only score was moved.",
-      "ms": "best still points at 8; only score was moved."
+      "ms": "best masih menunjuk kepada 8; hanya score yang dipindahkan."
      }
     },
     {
      "q": {
       "en": "Round 4: what appears?",
-      "ms": "Round 4: what appears?"
+      "ms": "Pusingan 4: apa yang muncul?"
      },
      "code": "print(\"2\" + \"2\")\nprint(2 + 2)",
      "lang": "python",
      "options": [
       {
        "en": "4, then 4",
-       "ms": "4, then 4"
+       "ms": "4, kemudian 4"
       },
       {
        "en": "22, then 4",
-       "ms": "22, then 4"
+       "ms": "22, kemudian 4"
       },
       {
        "en": "An error",
-       "ms": "An error"
+       "ms": "Error"
       }
      ],
      "answer": 1,
      "why": {
       "en": "Text plus text joins; number plus number adds.",
-      "ms": "Text plus text joins; number plus number adds."
+      "ms": "Teks tambah teks bercantum; nombor tambah nombor dijumlahkan."
      }
     },
     {
      "q": {
       "en": "Round 5: text plus a number. What happens?",
-      "ms": "Round 5: text plus a number. What happens?"
+      "ms": "Pusingan 5: teks tambah nombor. Apa yang berlaku?"
      },
      "code": "score = 8\nprint(\"Score: \" + score)",
      "lang": "python",
@@ -2551,19 +2551,19 @@
       },
       {
        "en": "It stops with an error",
-       "ms": "It stops with an error"
+       "ms": "Ia berhenti dengan error"
       }
      ],
      "answer": 2,
      "why": {
       "en": "Python won't guess whether you want to join or add.",
-      "ms": "Python won't guess whether you want to join or add."
+      "ms": "Python tidak akan meneka sama ada anda mahu mencantum atau menambah."
      }
     },
     {
      "q": {
       "en": "Round 7: what is 0.1 + 0.2?",
-      "ms": "Round 7: what is 0.1 + 0.2?"
+      "ms": "Pusingan 7: berapa 0.1 + 0.2?"
      },
      "code": "print(0.1 + 0.2)",
      "lang": "python",
@@ -2578,63 +2578,63 @@
       },
       {
        "en": "An error",
-       "ms": "An error"
+       "ms": "Error"
       }
      ],
      "answer": 1,
      "why": {
       "en": "Floats store most decimals approximately.",
-      "ms": "Floats store most decimals approximately."
+      "ms": "Float menyimpan kebanyakan perpuluhan secara anggaran."
      }
     },
     {
      "q": {
       "en": "Round 10: age is 16. What prints?",
-      "ms": "Round 10: age is 16. What prints?"
+      "ms": "Pusingan 10: age ialah 16. Apa yang dicetak?"
      },
      "code": "age = 16\nif age >= 18:\n    print(\"You can vote.\")\n    print(\"Bring your ID.\")\nprint(\"Done\")",
      "lang": "python",
      "options": [
       {
        "en": "All three lines",
-       "ms": "All three lines"
+       "ms": "Ketiga-tiga baris"
       },
       {
        "en": "Nothing at all",
-       "ms": "Nothing at all"
+       "ms": "Tiada apa-apa langsung"
       },
       {
        "en": "Only Done",
-       "ms": "Only Done"
+       "ms": "Hanya Done"
       }
      ],
      "answer": 2,
      "why": {
       "en": "Done isn't indented, so it isn't part of the if.",
-      "ms": "Done isn't indented, so it isn't part of the if."
+      "ms": "Done tidak di-indent, jadi ia bukan sebahagian daripada if."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "= attaches a name once; it doesn't link names",
-     "ms": "= attaches a name once; it doesn't link names"
+     "ms": "= melekatkan nama sekali; ia tidak menghubungkan nama-nama"
     },
     {
      "en": "Quotes make text; type() tells you the kind",
-     "ms": "Quotes make text; type() tells you the kind"
+     "ms": "Tanda petik membuat teks; type() memberitahu jenisnya"
     },
     {
      "en": "+ joins text and adds numbers",
-     "ms": "+ joins text and adds numbers"
+     "ms": "+ mencantum teks dan menambah nombor"
     },
     {
      "en": "/ gives a float, // rounds down, % is the remainder",
-     "ms": "/ gives a float, // rounds down, % is the remainder"
+     "ms": "/ memberi float, // membundar ke bawah, % ialah baki"
     },
     {
      "en": "Indentation decides what belongs to the if",
-     "ms": "Indentation decides what belongs to the if"
+     "ms": "Indentation menentukan apa yang milik if"
     }
    ],
    "tips": [
@@ -2642,22 +2642,22 @@
      "kind": "info",
      "title": {
       "en": "Read = from right to left",
-      "ms": "Read = from right to left"
+      "ms": "Baca = dari kanan ke kiri"
      },
      "text": {
       "en": "Work out the right side first, then attach the name on the left",
-      "ms": "Work out the right side first, then attach the name on the left"
+      "ms": "Kira bahagian kanan dahulu, kemudian lekatkan nama di sebelah kiri"
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "Rounding for people",
-      "ms": "Rounding for people"
+      "ms": "Membundar untuk manusia"
      },
      "text": {
       "en": "round(value, 2) rounds to at most two decimals",
-      "ms": "round(value, 2) rounds to at most two decimals"
+      "ms": "round(value, 2) membundarkan kepada paling banyak 2 tempat perpuluhan"
      }
     }
    ],
@@ -2805,7 +2805,7 @@
     {
      "q": {
       "en": "Three items. What does order[3] print?",
-      "ms": "Three items. What does order[3] print?"
+      "ms": "3 item. Apa yang order[3] cetak?"
      },
      "code": "order = [\"tea\", \"cake\", \"coffee\"]\nprint(order[3])",
      "lang": "python",
@@ -2816,23 +2816,23 @@
       },
       {
        "en": "nothing",
-       "ms": "nothing"
+       "ms": "tiada apa-apa"
       },
       {
        "en": "an error",
-       "ms": "an error"
+       "ms": "error"
       }
      ],
      "answer": 2,
      "why": {
       "en": "The positions are 0, 1 and 2. There is no 3.",
-      "ms": "The positions are 0, 1 and 2. There is no 3."
+      "ms": "Kedudukannya ialah 0, 1 dan 2. Tiada 3."
      }
     },
     {
      "q": {
       "en": "Total is 12. What does this till charge?",
-      "ms": "Total is 12. What does this till charge?"
+      "ms": "Jumlahnya 12. Berapa yang mesin juruwang ini caj?"
      },
      "code": "total = 12\nif total >= 5:\n    discount = 1\nelif total >= 10:\n    discount = 2\nelse:\n    discount = 0\nprint(\"Pay:\", total - discount)",
      "lang": "python",
@@ -2853,30 +2853,30 @@
      "answer": 1,
      "why": {
       "en": "The first true test wins, so the second is never reached.",
-      "ms": "The first true test wins, so the second is never reached."
+      "ms": "Ujian pertama yang benar menang, jadi ujian kedua tidak pernah dicapai."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Lists keep values in order, from position 0",
-     "ms": "Lists keep values in order, from position 0"
+     "ms": "List menyimpan nilai mengikut urutan, bermula dari kedudukan 0"
     },
     {
      "en": "for visits each item; while repeats until it stops",
-     "ms": "for visits each item; while repeats until it stops"
+     "ms": "for melawat setiap item; while berulang sehingga ia berhenti"
     },
     {
      "en": "Dictionaries look up a value by its key",
-     "ms": "Dictionaries look up a value by its key"
+     "ms": "Dictionary mencari nilai melalui key-nya"
     },
     {
      "en": "get handles a missing key; brackets raise KeyError",
-     "ms": "get handles a missing key; brackets raise KeyError"
+     "ms": "get mengendalikan key yang tiada; kurungan segi empat menyebabkan KeyError"
     },
     {
      "en": "The first true test in if and elif wins",
-     "ms": "The first true test in if and elif wins"
+     "ms": "Ujian pertama yang benar dalam if dan elif menang"
     }
    ],
    "tips": [
@@ -2884,33 +2884,33 @@
      "kind": "tip",
      "title": {
       "en": "Two ways to reach the last item",
-      "ms": "Two ways to reach the last item"
+      "ms": "2 cara untuk mencapai item terakhir"
      },
      "text": {
       "en": "Use order[-1] for the last item, or stop at len(order) - 1",
-      "ms": "Use order[-1] for the last item, or stop at len(order) - 1"
+      "ms": "Guna order[-1] untuk item terakhir, atau berhenti pada len(order) - 1"
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "Quiet bugs need your own check",
-      "ms": "Quiet bugs need your own check"
+      "ms": "Bug yang senyap memerlukan semakan anda sendiri"
      },
      "text": {
       "en": "Put the strictest test first, then try one value for every branch",
-      "ms": "Put the strictest test first, then try one value for every branch"
+      "ms": "Letak ujian paling ketat dahulu, kemudian cuba satu nilai untuk setiap cabang"
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Forgetting the way out",
-      "ms": "Forgetting the way out"
+      "ms": "Terlupa jalan keluar"
      },
      "text": {
       "en": "A while True loop needs a break that really happens",
-      "ms": "A while True loop needs a break that really happens"
+      "ms": "Loop while True memerlukan break yang benar-benar berlaku"
      }
     }
    ],
@@ -3072,7 +3072,7 @@
     {
      "q": {
       "en": "A function has no return. What does calling it give back?",
-      "ms": "A function has no return. What does calling it give back?"
+      "ms": "Sebuah function tiada return. Apa yang dipulangkan apabila ia dipanggil?"
      },
      "code": "",
      "lang": "python",
@@ -3087,36 +3087,36 @@
       },
       {
        "en": "Whatever it printed",
-       "ms": "Whatever it printed"
+       "ms": "Apa sahaja yang ia cetak"
       }
      ],
      "answer": 1,
      "why": {
       "en": "Without a return, the result is None.",
-      "ms": "Without a return, the result is None."
+      "ms": "Tanpa return, hasilnya ialah None."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Written twice? Make it a function",
-     "ms": "Written twice? Make it a function"
+     "ms": "Ditulis 2 kali? Jadikannya function"
     },
     {
      "en": "Return answers; don't only print them",
-     "ms": "Return answers; don't only print them"
+     "ms": "Pulangkan jawapan; jangan hanya mencetaknya"
     },
     {
      "en": "Defaults and keyword arguments make calls clear",
-     "ms": "Defaults and keyword arguments make calls clear"
+     "ms": "Nilai default dan keyword argument menjadikan panggilan jelas"
     },
     {
      "en": "Variables inside a function stay inside",
-     "ms": "Variables inside a function stay inside"
+     "ms": "Variable di dalam function kekal di dalam"
     },
     {
      "en": "Catch only the error you expect",
-     "ms": "Catch only the error you expect"
+     "ms": "Tangkap hanya error yang anda jangka"
     }
    ],
    "tips": [
@@ -3124,11 +3124,11 @@
      "kind": "tip",
      "title": {
       "en": "Two import styles, one rule of thumb",
-      "ms": "Two import styles, one rule of thumb"
+      "ms": "2 gaya import, satu panduan mudah"
      },
      "text": {
       "en": "math.ceil shows where a function came from",
-      "ms": "math.ceil shows where a function came from"
+      "ms": "math.ceil menunjukkan dari mana sesuatu function datang"
      }
     }
    ],
@@ -3301,7 +3301,7 @@
     {
      "q": {
       "en": "The list is empty. What does all(...) give for it?",
-      "ms": "The list is empty. What does all(...) give for it?"
+      "ms": "List itu kosong. Apa yang all(...) beri untuknya?"
      },
      "code": "",
      "lang": "python",
@@ -3316,36 +3316,36 @@
       },
       {
        "en": "An error",
-       "ms": "An error"
+       "ms": "Error"
       }
      ],
      "answer": 0,
      "why": {
       "en": "No item breaks the rule, so all() of nothing is True.",
-      "ms": "No item breaks the rule, so all() of nothing is True."
+      "ms": "Tiada item yang melanggar peraturan, jadi all() bagi kekosongan ialah True."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Comprehensions, enumerate and zip for loops",
-     "ms": "Comprehensions, enumerate and zip for loops"
+     "ms": "Comprehension, enumerate dan zip untuk loop"
     },
     {
      "en": "Swap, unpack, sort with a key, split and join",
-     "ms": "Swap, unpack, sort with a key, split and join"
+     "ms": "Tukar, unpack, sort dengan key, split dan join"
     },
     {
      "en": "any, all, sum and Counter for whole lists",
-     "ms": "any, all, sum and Counter for whole lists"
+     "ms": "any, all, sum dan Counter untuk seluruh list"
     },
     {
      "en": "f-string formats and slices for text",
-     "ms": "f-string formats and slices for text"
+     "ms": "Format f-string dan slice untuk teks"
     },
     {
      "en": "with closes files for you",
-     "ms": "with closes files for you"
+     "ms": "with menutup fail untuk anda"
     }
    ],
    "tips": [
@@ -3353,22 +3353,22 @@
      "kind": "pitfall",
      "title": {
       "en": "sorted() or .sort()?",
-      "ms": "sorted() or .sort()?"
+      "ms": "sorted() atau .sort()?"
      },
      "text": {
       "en": "sorted(x) gives a new list; x.sort() changes x and returns None",
-      "ms": "sorted(x) gives a new list; x.sort() changes x and returns None"
+      "ms": "sorted(x) memberi list baharu; x.sort() mengubah x dan memulangkan None"
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "Reading code beats typing code",
-      "ms": "Reading code beats typing code"
+      "ms": "Membaca kod lebih penting daripada menaip kod"
      },
      "text": {
       "en": "A line is written once and read many times",
-      "ms": "A line is written once and read many times"
+      "ms": "Satu baris ditulis sekali dan dibaca berkali-kali"
      }
     }
    ],
@@ -3478,34 +3478,34 @@
     {
      "q": {
       "en": "When does \"default evaluated\" print?",
-      "ms": "When does \"default evaluated\" print?"
+      "ms": "Bila \"default evaluated\" dicetak?"
      },
      "code": "",
      "lang": "python",
      "options": [
       {
        "en": "Once, before \"definition finished\"",
-       "ms": "Once, before \"definition finished\""
+       "ms": "Sekali, sebelum \"definition finished\""
       },
       {
        "en": "Twice, once per call",
-       "ms": "Twice, once per call"
+       "ms": "2 kali, sekali bagi setiap panggilan"
       },
       {
        "en": "Once, on the first call",
-       "ms": "Once, on the first call"
+       "ms": "Sekali, pada panggilan pertama"
       }
      ],
      "answer": 0,
      "why": {
       "en": "The default is evaluated when the def line runs, once.",
-      "ms": "The default is evaluated when the def line runs, once."
+      "ms": "Nilai default dinilai apabila baris def berjalan, sekali sahaja."
      }
     },
     {
      "q": {
       "en": "Which line gives b its own outer list, but the same inner lists?",
-      "ms": "Which line gives b its own outer list, but the same inner lists?"
+      "ms": "Baris mana yang memberi b list luar sendiri, tetapi list dalam yang sama?"
      },
      "code": "",
      "lang": "python",
@@ -3526,30 +3526,30 @@
      "answer": 1,
      "why": {
       "en": "A shallow copy is a new outer list with shared insides.",
-      "ms": "A shallow copy is a new outer list with shared insides."
+      "ms": "Shallow copy ialah list luar baharu dengan isi yang dikongsi."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Assignment adds a label; it doesn't copy",
-     "ms": "Assignment adds a label; it doesn't copy"
+     "ms": "Assignment menambah label; ia tidak menyalin"
     },
     {
      "en": "== compares values, is compares identity",
-     "ms": "== compares values, is compares identity"
+     "ms": "== membandingkan nilai, is membandingkan identiti"
     },
     {
      "en": "Defaults are made once, when def runs",
-     "ms": "Defaults are made once, when def runs"
+     "ms": "Nilai default dibuat sekali, semasa def berjalan"
     },
     {
      "en": "Use None, and make the list inside",
-     "ms": "Use None, and make the list inside"
+     "ms": "Guna None, dan buat list di dalam"
     },
     {
      "en": "copy.copy shares the insides; deepcopy doesn't",
-     "ms": "copy.copy shares the insides; deepcopy doesn't"
+     "ms": "copy.copy berkongsi isinya; deepcopy tidak"
     }
    ],
    "tips": [
@@ -3557,44 +3557,44 @@
      "kind": "info",
      "title": {
       "en": "Which one do you want?",
-      "ms": "Which one do you want?"
+      "ms": "Yang mana satu anda mahu?"
      },
      "text": {
       "en": "== for \"same value\", is for \"same object\", and is None for None",
-      "ms": "== for \"same value\", is for \"same object\", and is None for None"
+      "ms": "== untuk \"nilai sama\", is untuk \"object sama\", dan is None untuk None"
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "Look at the stored default yourself",
-      "ms": "Look at the stored default yourself"
+      "ms": "Lihat sendiri nilai default yang disimpan"
      },
      "text": {
       "en": "add.__defaults__ shows the values a function keeps",
-      "ms": "add.__defaults__ shows the values a function keeps"
+      "ms": "add.__defaults__ menunjukkan nilai yang disimpan oleh sesuatu function"
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "The fix that isn't",
-      "ms": "The fix that isn't"
+      "ms": "Pembaikan yang bukan pembaikan"
      },
      "text": {
       "en": "items = items or [] also replaces an empty list the caller passed in",
-      "ms": "items = items or [] also replaces an empty list the caller passed in"
+      "ms": "items = items or [] juga menggantikan list kosong yang dihantar oleh pemanggil"
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "Are all defaults dangerous?",
-      "ms": "Are all defaults dangerous?"
+      "ms": "Adakah semua nilai default berbahaya?"
      },
      "text": {
       "en": "Numbers, text, True and None are safe; lists, dicts and sets are the risky ones",
-      "ms": "Numbers, text, True and None are safe; lists, dicts and sets are the risky ones"
+      "ms": "Nombor, teks, True dan None selamat; list, dict dan set yang berisiko"
      }
     }
    ],
@@ -3730,7 +3730,7 @@
     {
      "q": {
       "en": "A generator has two yields. How many next() calls until StopIteration?",
-      "ms": "A generator has two yields. How many next() calls until StopIteration?"
+      "ms": "Sebuah generator ada 2 yield. Berapa panggilan next() sehingga StopIteration?"
      },
      "code": "",
      "lang": "python",
@@ -3751,57 +3751,57 @@
      "answer": 2,
      "why": {
       "en": "Two succeed; the third finds the end.",
-      "ms": "Two succeed; the third finds the end."
+      "ms": "2 berjaya; yang ketiga sampai ke penghujung."
      }
     },
     {
      "q": {
       "en": "What would list(naturals()) do?",
-      "ms": "What would list(naturals()) do?"
+      "ms": "Apa yang list(naturals()) akan buat?"
      },
      "code": "",
      "lang": "python",
      "options": [
       {
        "en": "Return an empty list",
-       "ms": "Return an empty list"
+       "ms": "Memulangkan list kosong"
       },
       {
        "en": "Raise StopIteration",
-       "ms": "Raise StopIteration"
+       "ms": "Menimbulkan StopIteration"
       },
       {
        "en": "Never finish",
-       "ms": "Never finish"
+       "ms": "Tidak pernah selesai"
       }
      ],
      "answer": 2,
      "why": {
       "en": "list() asks for everything, and there is no end.",
-      "ms": "list() asks for everything, and there is no end."
+      "ms": "list() meminta segala-galanya, dan tiada penghujung."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Calling a generator function runs none of its body",
-     "ms": "Calling a generator function runs none of its body"
+     "ms": "Memanggil generator function tidak menjalankan apa-apa daripada badannya"
     },
     {
      "en": "next() runs to the next yield, then pauses",
-     "ms": "next() runs to the next yield, then pauses"
+     "ms": "next() berjalan sehingga yield seterusnya, kemudian berhenti seketika"
     },
     {
      "en": "The end raises StopIteration; for handles it",
-     "ms": "The end raises StopIteration; for handles it"
+     "ms": "Penghujungnya menimbulkan StopIteration; for mengendalikannya"
     },
     {
      "en": "Generators are single-use",
-     "ms": "Generators are single-use"
+     "ms": "Generator hanya boleh digunakan sekali"
     },
     {
      "en": "islice takes a few from an endless one",
-     "ms": "islice takes a few from an endless one"
+     "ms": "islice mengambil beberapa daripada yang tidak berpenghujung"
     }
    ],
    "tips": [
@@ -3809,33 +3809,33 @@
      "kind": "info",
      "title": {
       "en": "return or yield?",
-      "ms": "return or yield?"
+      "ms": "return atau yield?"
      },
      "text": {
       "en": "return ends the call; yield hands over a value and waits",
-      "ms": "return ends the call; yield hands over a value and waits"
+      "ms": "return menamatkan panggilan; yield menyerahkan nilai dan menunggu"
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "The empty second loop",
-      "ms": "The empty second loop"
+      "ms": "Loop kedua yang kosong"
      },
      "text": {
       "en": "If you need the values twice, store them: values = list(gen)",
-      "ms": "If you need the values twice, store them: values = list(gen)"
+      "ms": "Jika anda perlukan nilai itu 2 kali, simpan: values = list(gen)"
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "Give the caller a function, not a generator",
-      "ms": "Give the caller a function, not a generator"
+      "ms": "Beri pemanggil sebuah function, bukan generator"
      },
      "text": {
       "en": "Each call to the function makes a fresh generator",
-      "ms": "Each call to the function makes a fresh generator"
+      "ms": "Setiap panggilan function membuat generator baharu"
      }
     }
    ],
@@ -3976,78 +3976,78 @@
     {
      "q": {
       "en": "After greet = exclaim(greet), what does the name greet refer to?",
-      "ms": "After greet = exclaim(greet), what does the name greet refer to?"
+      "ms": "Selepas greet = exclaim(greet), nama greet merujuk kepada apa?"
      },
      "code": "",
      "lang": "python",
      "options": [
       {
        "en": "The original function",
-       "ms": "The original function"
+       "ms": "Function asal"
       },
       {
        "en": "The wrapper",
-       "ms": "The wrapper"
+       "ms": "Wrapper"
       },
       {
        "en": "The text hello!",
-       "ms": "The text hello!"
+       "ms": "Teks hello!"
       }
      ],
      "answer": 1,
      "why": {
       "en": "exclaim returned wrapper, and greet is now its name.",
-      "ms": "exclaim returned wrapper, and greet is now its name."
+      "ms": "exclaim memulangkan wrapper, dan greet kini ialah namanya."
      }
     },
     {
      "q": {
       "en": "Why are three layers needed here?",
-      "ms": "Why are three layers needed here?"
+      "ms": "Kenapa 3 lapisan diperlukan di sini?"
      },
      "code": "",
      "lang": "python",
      "options": [
       {
        "en": "Python requires it for strings",
-       "ms": "Python requires it for strings"
+       "ms": "Python mewajibkannya untuk string"
       },
       {
        "en": "One layer holds the setting, one the function, one the call",
-       "ms": "One layer holds the setting, one the function, one the call"
+       "ms": "Satu lapisan memegang tetapan, satu function, satu panggilan"
       },
       {
        "en": "The first layer runs once per call",
-       "ms": "The first layer runs once per call"
+       "ms": "Lapisan pertama berjalan sekali bagi setiap panggilan"
       }
      ],
      "answer": 1,
      "why": {
       "en": "repeat(3) gives a decorator; that gives the wrapper.",
-      "ms": "repeat(3) gives a decorator; that gives the wrapper."
+      "ms": "repeat(3) memberi decorator; decorator itu memberi wrapper."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "Functions can be passed and returned",
-     "ms": "Functions can be passed and returned"
+     "ms": "Function boleh dihantar dan dipulangkan"
     },
     {
      "en": "@d above a def means f = d(f)",
-     "ms": "@d above a def means f = d(f)"
+     "ms": "@d di atas def bermaksud f = d(f)"
     },
     {
      "en": "Wrappers pass on *args, **kwargs, and return",
-     "ms": "Wrappers pass on *args, **kwargs, and return"
+     "ms": "Wrapper meneruskan *args, **kwargs, dan return"
     },
     {
      "en": "functools.wraps keeps the name and docstring",
-     "ms": "functools.wraps keeps the name and docstring"
+     "ms": "functools.wraps mengekalkan nama dan docstring"
     },
     {
      "en": "Applied bottom-up, run top-down",
-     "ms": "Applied bottom-up, run top-down"
+     "ms": "Dipasang dari bawah ke atas, berjalan dari atas ke bawah"
     }
    ],
    "tips": [
@@ -4055,44 +4055,44 @@
      "kind": "info",
      "title": {
       "en": "A strong answer mentions the closure",
-      "ms": "A strong answer mentions the closure"
+      "ms": "Jawapan yang kuat menyebut closure"
      },
      "text": {
       "en": "add remembers n after make_adder has finished",
-      "ms": "add remembers n after make_adder has finished"
+      "ms": "add mengingati n selepas make_adder selesai"
      }
     },
     {
      "kind": "tip",
      "title": {
       "en": "How to read any decorator out loud",
-      "ms": "How to read any decorator out loud"
+      "ms": "Cara membaca mana-mana decorator dengan kuat"
      },
      "text": {
       "en": "\"Define it, pass it through, keep what comes back\"",
-      "ms": "\"Define it, pass it through, keep what comes back\""
+      "ms": "\"Takrifkan, hantar melaluinya, simpan apa yang kembali\""
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "The forgotten return",
-      "ms": "The forgotten return"
+      "ms": "return yang terlupa"
      },
      "text": {
       "en": "Without return in the wrapper, every decorated function gives back None",
-      "ms": "Without return in the wrapper, every decorated function gives back None"
+      "ms": "Tanpa return dalam wrapper, setiap function yang di-decorate memulangkan None"
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "When should you not write one?",
-      "ms": "When should you not write one?"
+      "ms": "Bila anda tidak patut menulisnya?"
      },
      "text": {
       "en": "If only one function needs it, plain code inside that function is clearer",
-      "ms": "If only one function needs it, plain code inside that function is clearer"
+      "ms": "Jika hanya satu function memerlukannya, kod biasa di dalam function itu lebih jelas"
      }
     }
    ],
@@ -4226,51 +4226,51 @@
     {
      "q": {
       "en": "__exit__ has no return line and the block raises. What happens to the error?",
-      "ms": "__exit__ has no return line and the block raises. What happens to the error?"
+      "ms": "__exit__ tiada baris return dan block itu menimbulkan error. Apa yang berlaku kepada error itu?"
      },
      "code": "",
      "lang": "python",
      "options": [
       {
        "en": "It is suppressed",
-       "ms": "It is suppressed"
+       "ms": "Ia disenyapkan"
       },
       {
        "en": "It carries on after __exit__ runs",
-       "ms": "It carries on after __exit__ runs"
+       "ms": "Ia diteruskan selepas __exit__ berjalan"
       },
       {
        "en": "__exit__ is skipped",
-       "ms": "__exit__ is skipped"
+       "ms": "__exit__ dilangkau"
       }
      ],
      "answer": 1,
      "why": {
       "en": "No return means None, which is not true, so the error continues.",
-      "ms": "No return means None, which is not true, so the error continues."
+      "ms": "Tiada return bermaksud None, yang bukan true, jadi error itu diteruskan."
      }
     }
    ],
    "keyPoints": [
     {
      "en": "with calls __enter__; after that, __exit__ always runs",
-     "ms": "with calls __enter__; after that, __exit__ always runs"
+     "ms": "with memanggil __enter__; selepas itu, __exit__ sentiasa berjalan"
     },
     {
      "en": "__exit__ sees the error; returning True hides it",
-     "ms": "__exit__ sees the error; returning True hides it"
+     "ms": "__exit__ nampak error itu; memulangkan True menyembunyikannya"
     },
     {
      "en": "@contextmanager: setup, yield, cleanup",
-     "ms": "@contextmanager: setup, yield, cleanup"
+     "ms": "@contextmanager: persediaan, yield, pembersihan"
     },
     {
      "en": "Put try/finally around the yield",
-     "ms": "Put try/finally around the yield"
+     "ms": "Letak try/finally di sekeliling yield"
     },
     {
      "en": "Several managers close in reverse order",
-     "ms": "Several managers close in reverse order"
+     "ms": "Beberapa manager ditutup dalam urutan terbalik"
     }
    ],
    "tips": [
@@ -4278,33 +4278,33 @@
      "kind": "info",
      "title": {
       "en": "What with promises",
-      "ms": "What with promises"
+      "ms": "Apa yang with janjikan"
      },
      "text": {
       "en": "Call __enter__, run the block, then call __exit__",
-      "ms": "Call __enter__, run the block, then call __exit__"
+      "ms": "Panggil __enter__, jalankan block, kemudian panggil __exit__"
      }
     },
     {
      "kind": "pitfall",
      "title": {
       "en": "Return True is a loaded gesture",
-      "ms": "Return True is a loaded gesture"
+      "ms": "return True ialah tindakan yang berat"
      },
      "text": {
       "en": "It swallows every error the block raises, unless you check the kind first",
-      "ms": "It swallows every error the block raises, unless you check the kind first"
+      "ms": "Ia menelan setiap error yang ditimbulkan oleh block, melainkan anda menyemak jenisnya dahulu"
      }
     },
     {
      "kind": "info",
      "title": {
       "en": "Why reverse is the sensible order",
-      "ms": "Why reverse is the sensible order"
+      "ms": "Kenapa urutan terbalik ialah urutan yang wajar"
      },
      "text": {
       "en": "The second may depend on the first, so it must be closed first",
-      "ms": "The second may depend on the first, so it must be closed first"
+      "ms": "Yang kedua mungkin bergantung pada yang pertama, jadi ia mesti ditutup dahulu"
      }
     }
    ],
