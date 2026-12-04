@@ -484,7 +484,171 @@
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/binary-search",
    "position": 3
+  },
+  {
+   "id": "number-of-islands",
+   "youtubeId": "p1UPXvmwOKc",
+   "series": "algo",
+   "level": "",
+   "episode": 99,
+   "release": "2026-12-04T12:00:00Z",
+   "title": {
+    "en": "Number of Islands: BFS vs DFS, Step by Step",
+    "ms": "Number of Islands: BFS lawan DFS, Langkah demi Langkah"
+   },
+   "summary": {
+    "en": "You get a map made of ones and zeros. Ones are land, zeros are water.",
+    "ms": "Anda diberi sebuah peta yang terdiri daripada 1 dan 0. 1 ialah daratan, 0 ialah air."
+   },
+   "durationSec": 665,
+   "chapters": [
+    {
+     "t": 0,
+     "en": "What counts as an island",
+     "ms": "Apa yang dikira sebagai pulau"
+    },
+    {
+     "t": 92,
+     "en": "Scan, then flood",
+     "ms": "Imbas, kemudian banjiri"
+    },
+    {
+     "t": 212,
+     "en": "BFS: rings with a queue",
+     "ms": "BFS: gelang dengan queue"
+    },
+    {
+     "t": 353,
+     "en": "DFS: change one word",
+     "ms": "DFS: tukar satu perkataan"
+    },
+    {
+     "t": 499,
+     "en": "Which one should you use?",
+     "ms": "Mana satu patut anda guna?"
+    }
+   ],
+   "code": [
+    {
+     "title": "run_tests.sh",
+     "lang": "bash",
+     "code": "#!/bin/sh\n# Run the tests in this folder: ./run_tests.sh (works from any directory). Nothing to install.\ncd \"$(dirname \"$0\")\" || exit 1\nfor py in python3 python py; do\n  if \"$py\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1; then\n    exec \"$py\" ../run_tests.py .\n  fi\ndone\necho \"Python 3.8+ was not found. Get it from https://www.python.org/downloads/\" >&2\nexit 1",
+     "output": "",
+     "exit": 0
+    },
+    {
+     "title": "solution.py",
+     "lang": "python",
+     "code": "\"\"\"Number of Islands: count groups of \"1\" cells joined up, down, left or right.\n\nOne outer scan finds each new island; a flood fill (BFS, stack DFS or recursive DFS)\nmarks the whole island as seen so it is never counted twice.\n\"\"\"\nfrom collections import deque\n\n\ndef neighbors(grid, r, c):\n    for nr, nc in (r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1):\n        if 0 <= nr < len(grid) and 0 <= nc < len(grid[0]):\n            if grid[nr][nc] == \"1\":\n                yield nr, nc\n\n\ndef bfs(grid, r, c, seen):\n    seen.add((r, c))\n    queue = deque([(r, c)])\n    while queue:\n        cr, cc = queue.popleft()          # oldest cell first: rings\n        for nb in neighbors(grid, cr, cc):\n            if nb not in seen:\n                seen.add(nb)              # mark when it joins the queue\n                queue.append(nb)\n\n\ndef dfs_stack(grid, r, c, seen):\n    seen.add((r, c))\n    stack = [(r, c)]\n    while stack:\n        cr, cc = stack.pop()              # newest cell first: dives deep\n        for nb in neighbors(grid, cr, cc):\n            if nb not in seen:\n                seen.add(nb)\n                stack.append(nb)\n\n\ndef dfs_recursive(grid, r, c, seen):\n    seen.add((r, c))\n    for nb in neighbors(grid, r, c):\n        if nb not in seen:\n            dfs_recursive(grid, *nb, seen)\n\n\ndef count_islands(grid, flood=bfs):\n    if not grid or not grid[0]:\n        return 0\n    seen, islands = set(), 0\n    for r, row in enumerate(grid):\n        for c, cell in enumerate(row):\n            if cell == \"1\" and (r, c) not in seen:\n                islands += 1\n                flood(grid, r, c, seen)\n    return islands",
+     "output": "",
+     "exit": 0
+    }
+   ],
+   "quiz": [
+    {
+     "q": {
+      "en": "How many islands are in this grid?",
+      "ms": "Berapa pulau dalam grid ini?"
+     },
+     "code": "1 0 1\n0 1 0\n1 0 1",
+     "lang": "text",
+     "options": [
+      {
+       "en": "1",
+       "ms": "1"
+      },
+      {
+       "en": "3",
+       "ms": "3"
+      },
+      {
+       "en": "5",
+       "ms": "5"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "Five. Diagonal cells don't connect, so every 1 is its own island.",
+      "ms": "5. Sel pepenjuru tidak bersambung, jadi setiap 1 ialah pulau tersendiri."
+     }
+    },
+    {
+     "q": {
+      "en": "You have the BFS flood fill. What turns it into DFS?",
+      "ms": "Anda ada flood fill BFS. Apa yang menukarnya menjadi DFS?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "Check diagonal neighbours too",
+       "ms": "Semak jiran pepenjuru juga"
+      },
+      {
+       "en": "Use pop() instead of popleft()",
+       "ms": "Guna pop() dan bukannya popleft()"
+      },
+      {
+       "en": "Mark cells when they leave",
+       "ms": "Tandakan sel apabila ia keluar"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "Taking the newest cell (pop) instead of the oldest (popleft) makes the search dive deep.",
+      "ms": "Mengambil sel terbaharu (pop) dan bukannya yang paling lama (popleft) membuat carian menyelam jauh ke dalam."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Scan; new unseen land = new island",
+     "ms": "Imbas; daratan baharu yang belum dilihat = pulau baharu"
+    },
+    {
+     "en": "Flood fill marks the whole island",
+     "ms": "Flood fill menandakan seluruh pulau"
+    },
+    {
+     "en": "BFS: queue, nearest cells first",
+     "ms": "BFS: queue, sel terdekat dahulu"
+    },
+    {
+     "en": "DFS: stack, dives deep, backtracks",
+     "ms": "DFS: stack, menyelam jauh, berpatah balik"
+    },
+    {
+     "en": "Mark cells when they're added",
+     "ms": "Tandakan sel apabila ia ditambah"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Mark cells when they join the queue",
+      "ms": "Tandakan sel apabila ia masuk ke queue"
+     },
+     "text": {
+      "en": "If you only mark a cell when it leaves the queue, the same cell can be queued more than once.",
+      "ms": "Jika anda hanya menandakan sel apabila ia keluar dari queue, sel yang sama boleh masuk queue lebih daripada sekali."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Recursion can crash on big islands",
+      "ms": "Recursion boleh crash pada pulau yang besar"
+     },
+     "text": {
+      "en": "Python allows about 1,000 nested calls by default. A 100 × 100 all-land grid raises RecursionError.",
+      "ms": "Secara lalai Python membenarkan kira-kira 1,000 panggilan bersarang. Grid 100 × 100 yang semuanya daratan menyebabkan RecursionError."
+     }
+    }
+   ],
+   "repo": "https://github.com/callstackclub/videos/tree/main/number-of-islands",
+   "position": 4
   }
  ],
- "checked": "2026-11-28T17:55:26Z"
+ "checked": "2026-12-04T12:17:50Z"
 }
