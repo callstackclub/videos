@@ -865,7 +865,177 @@
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/https-explained",
    "position": 1
+  },
+  {
+   "id": "type-a-url",
+   "youtubeId": "kfNqKqE9a6c",
+   "series": "design",
+   "level": "",
+   "episode": 99,
+   "release": "2026-12-18T12:00:00Z",
+   "title": {
+    "en": "What Really Happens When You Hit Enter on a URL",
+    "ms": "Apa Sebenarnya Berlaku Bila Anda Tekan Enter pada URL"
+   },
+   "summary": {
+    "en": "You type a web address, press Enter, and a page appears. It feels instant, but in that blink your browser makes a decision, asks a chain of servers for an address, sets up an encrypted connection, sends a request that may never reach the real website, and then turns raw text into pixels.",
+    "ms": "Anda menaip alamat web, menekan Enter, dan halaman muncul. Ia terasa serta-merta, tetapi dalam sekelip mata pelayar anda membuat keputusan, bertanya kepada beberapa pelayan tentang satu alamat, menyediakan sambungan yang disulitkan, menghantar permintaan yang mungkin tidak pernah sampai ke laman sebenar, dan kemudian menukar teks mentah menjadi piksel."
+   },
+   "durationSec": 776,
+   "chapters": [
+    {
+     "t": 0,
+     "en": "Parsing the Input",
+     "ms": "Menghurai input"
+    },
+    {
+     "t": 124,
+     "en": "Resolving the Hostname",
+     "ms": "Menyelesaikan nama hos"
+    },
+    {
+     "t": 282,
+     "en": "Establishing a Secure Connection",
+     "ms": "Menyediakan sambungan selamat"
+    },
+    {
+     "t": 434,
+     "en": "Sending the HTTP Request",
+     "ms": "Menghantar permintaan HTTP"
+    },
+    {
+     "t": 601,
+     "en": "Rendering the Page",
+     "ms": "Memaparkan halaman"
+    }
+   ],
+   "code": [],
+   "quiz": [
+    {
+     "q": {
+      "en": "Which header tells the server which hostname the client wants when multiple sites share an IP address?",
+      "ms": "Header mana yang memberitahu server hostname yang klien mahu apabila beberapa laman berkongsi satu alamat IP?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "User-Agent",
+       "ms": "User-Agent"
+      },
+      {
+       "en": "Accept",
+       "ms": "Accept"
+      },
+      {
+       "en": "Host",
+       "ms": "Host"
+      },
+      {
+       "en": "Cookie",
+       "ms": "Cookie"
+      }
+     ],
+     "answer": 2,
+     "why": {
+      "en": "The Host header is mandatory in HTTP/1.1 and lets virtual hosting work, because the server can route the request to the right site based on that value.",
+      "ms": "Header Host wajib dalam HTTP/1.1 dan membolehkan virtual hosting berfungsi, kerana server boleh menghala request ke laman yang betul berdasarkan nilai itu."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Browser decides: URL or search, HTTPS first",
+     "ms": "Pelayar memutuskan: URL atau carian, HTTPS dahulu"
+    },
+    {
+     "en": "DNS: caches, then root, TLD, authoritative",
+     "ms": "DNS: cache, kemudian root, TLD, authoritative"
+    },
+    {
+     "en": "TCP + TLS 1.3, or one QUIC round trip",
+     "ms": "TCP + TLS 1.3, atau satu round trip QUIC"
+    },
+    {
+     "en": "Request often answered by a CDN edge",
+     "ms": "Request selalunya dijawab oleh edge CDN"
+    },
+    {
+     "en": "HTML → DOM + CSSOM → layout → paint",
+     "ms": "HTML → DOM + CSSOM → layout → paint"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Not everything is a URL",
+      "ms": "Bukan semuanya URL"
+     },
+     "text": {
+      "en": "A single word with no dot, like \"printer\", usually becomes a search.\nType \"printer/\" or the full \"http://printer\" to visit it.",
+      "ms": "Satu perkataan tanpa titik, seperti \"printer\", biasanya menjadi carian.\nTaip \"printer/\" atau \"http://printer\" penuh untuk melawatnya."
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "DoH and DoT",
+      "ms": "DoH dan DoT"
+     },
+     "text": {
+      "en": "Traditional DNS is clear text over UDP port 53. DoH wraps queries in HTTPS (port 443) and DoT uses TLS on port 853, protecting the lookup between you and the resolver.",
+      "ms": "DNS tradisional ialah teks biasa melalui UDP port 53. DoH membungkus query dalam HTTPS (port 443) dan DoT menggunakan TLS pada port 853, melindungi lookup antara anda dan resolver."
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Why DNS is fast",
+      "ms": "Kenapa DNS pantas"
+     },
+     "text": {
+      "en": "Every DNS answer carries a TTL.\nUntil it expires, the answer can come from a cache.",
+      "ms": "Setiap jawapan DNS membawa TTL.\nSehingga ia tamat, jawapan boleh datang daripada cache."
+     }
+    },
+    {
+     "kind": "info",
+     "title": {
+      "en": "What about HTTP/3?",
+      "ms": "Bagaimana dengan HTTP/3?"
+     },
+     "text": {
+      "en": "HTTP/3 runs over QUIC on UDP.\nTransport + TLS 1.3 handshake = one round trip.",
+      "ms": "HTTP/3 berjalan di atas QUIC melalui UDP.\nHandshake transport + TLS 1.3 = satu round trip."
+     }
+    },
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Why keep-alive matters",
+      "ms": "Kenapa keep-alive penting"
+     },
+     "text": {
+      "en": "Reusing a connection skips the TCP and TLS handshakes on later requests, so the browser can send the next GET right away.",
+      "ms": "Menggunakan semula sambungan melangkau handshake TCP dan TLS untuk request seterusnya, jadi pelayar boleh terus menghantar GET berikutnya."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Scripts can stall rendering",
+      "ms": "Script boleh menyekat paparan"
+     },
+     "text": {
+      "en": "<script> without async or defer pauses HTML parsing.\ndefer: runs in order after parsing. async: runs when downloaded.",
+      "ms": "<script> tanpa async atau defer menghentikan seketika parsing HTML.\ndefer: berjalan mengikut urutan selepas parsing. async: berjalan sebaik dimuat turun."
+     }
+    }
+   ],
+   "repo": "https://github.com/callstackclub/videos/tree/main/type-a-url",
+   "position": 2
   }
  ],
- "checked": "2026-12-11T13:54:37Z"
+ "checked": "2026-12-18T13:03:28Z"
 }
