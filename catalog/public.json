@@ -1035,7 +1035,156 @@
    ],
    "repo": "https://github.com/callstackclub/videos/tree/main/type-a-url",
    "position": 2
+  },
+  {
+   "id": "scale-to-1m",
+   "youtubeId": "dht9TtQvCHU",
+   "series": "design",
+   "level": "",
+   "episode": 99,
+   "release": "2026-12-25T12:00:00Z",
+   "title": {
+    "en": "Scaling an App From 1 to 1 Million Users, Step by Step",
+    "ms": "Kembangkan Aplikasi Daripada 1 kepada 1 Juta Pengguna, Langkah demi Langkah"
+   },
+   "summary": {
+    "en": "Lots of apps start the same way: one server, doing everything. So what actually changes on the way from your first user to your millionth? There's no magic number of users where you're supposed to add a cache or a second server.",
+    "ms": "Banyak aplikasi bermula dengan cara yang sama: satu server yang membuat semuanya. Jadi, apa yang sebenarnya berubah dari pengguna pertama anda hingga yang kesejuta? Tiada bilangan pengguna ajaib yang menentukan bila anda perlu menambah cache atau server kedua."
+   },
+   "durationSec": 630,
+   "chapters": [
+    {
+     "t": 0,
+     "en": "One box does everything",
+     "ms": "Satu mesin buat semuanya"
+    },
+    {
+     "t": 93,
+     "en": "Split, then scale",
+     "ms": "Pisahkan, kemudian kembangkan"
+    },
+    {
+     "t": 182,
+     "en": "Stateless servers and a load balancer",
+     "ms": "Server stateless dan load balancer"
+    },
+    {
+     "t": 273,
+     "en": "Cache and CDN",
+     "ms": "Cache dan CDN"
+    },
+    {
+     "t": 378,
+     "en": "Replicas, queues and shards",
+     "ms": "Replica, queue dan shard"
+    },
+    {
+     "t": 505,
+     "en": "Measure, then scale",
+     "ms": "Ukur, kemudian scale"
+    }
+   ],
+   "code": [],
+   "quiz": [
+    {
+     "q": {
+      "en": "A new comment is missing right after posting, then appears a moment later. Likely cause?",
+      "ms": "Komen baharu tiada sejurus selepas dihantar, kemudian muncul sebentar kemudian. Punca yang paling mungkin?"
+     },
+     "code": "",
+     "lang": "python",
+     "options": [
+      {
+       "en": "The load balancer",
+       "ms": "Load balancer"
+      },
+      {
+       "en": "Replication lag",
+       "ms": "Replication lag"
+      },
+      {
+       "en": "The CDN",
+       "ms": "The CDN"
+      }
+     ],
+     "answer": 1,
+     "why": {
+      "en": "The write went to the primary, but the reload read from a replica that hadn't caught up.",
+      "ms": "Penulisan pergi ke primary, tetapi muat semula membaca dari replica yang belum sempat menyamai."
+     }
+    }
+   ],
+   "keyPoints": [
+    {
+     "en": "Split the web app and the database",
+     "ms": "Asingkan web app dan database"
+    },
+    {
+     "en": "Stateless servers behind a load balancer",
+     "ms": "Server stateless di belakang load balancer"
+    },
+    {
+     "en": "Cache hot reads, CDN for static files",
+     "ms": "Cache untuk bacaan kerap, CDN untuk fail statik"
+    },
+    {
+     "en": "Replicas for reads, queues for slow work",
+     "ms": "Replica untuk bacaan, queue untuk kerja yang perlahan"
+    },
+    {
+     "en": "Shard last; measure first",
+     "ms": "Shard paling akhir; ukur dahulu"
+    }
+   ],
+   "tips": [
+    {
+     "kind": "tip",
+     "title": {
+      "en": "Scale up first, but plan to scale out",
+      "ms": "Scale up dahulu, tetapi rancang untuk scale out"
+     },
+     "text": {
+      "en": "Scaling up needs no code changes. Scaling out goes past one machine's ceiling, and works best with stateless servers.",
+      "ms": "Scaling up tidak memerlukan perubahan kod. Scaling out melepasi had satu mesin, dan paling sesuai dengan server stateless."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Don't make the load balancer the new weak spot",
+      "ms": "Jangan jadikan load balancer titik lemah yang baharu"
+     },
+     "text": {
+      "en": "One load balancer is one more single point of failure. Run it as a redundant pair or use a managed one.",
+      "ms": "Satu load balancer ialah satu lagi single point of failure. Jalankannya sebagai pasangan redundan atau guna yang diurus oleh pembekal."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "The hard part: stale data",
+      "ms": "Bahagian yang sukar: data lapuk"
+     },
+     "text": {
+      "en": "A cache can serve old values. Give entries an expiry time and delete or update them when the data changes.",
+      "ms": "Cache boleh memberi nilai lama. Beri setiap entri masa tamat, dan padam atau kemas kini apabila data berubah."
+     }
+    },
+    {
+     "kind": "pitfall",
+     "title": {
+      "en": "Replication lag",
+      "ms": "Replication lag"
+     },
+     "text": {
+      "en": "Replicas usually copy changes asynchronously, so they can be slightly behind the primary.",
+      "ms": "Replica biasanya menyalin perubahan secara asynchronous, jadi ia boleh ketinggalan sedikit berbanding primary."
+     }
+    }
+   ],
+   "repo": "https://github.com/callstackclub/videos/tree/main/scale-to-1m",
+   "position": 3
   }
  ],
- "checked": "2026-12-18T13:03:28Z"
+ "checked": "2026-12-25T17:45:29Z"
 }
